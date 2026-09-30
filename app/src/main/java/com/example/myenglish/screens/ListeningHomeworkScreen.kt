@@ -257,6 +257,8 @@ fun Homework(
         setReport(finalReport)
 
         sendHomeworkReportToTeacher(
+            context = context,
+            queueOnFailure = true,
             studentName = studentName,
             lessonName = name,
             homeworkType = "Listening homework",

@@ -154,6 +154,7 @@ fun AppRoot() {
 
         if (
             screen == "home" ||
+            screen == "lesson" ||
             screen == "practiceMenu"
         ) {
 

@@ -501,7 +501,8 @@ fun sendHomeworkReportToTeacher(
 
 
         /*
-         * Only Practice reports opt into the offline outbox.
+         * Practice and Homework reports can opt into the durable
+         * offline outbox.
          *
          * Callback true means:
          *   - delivered now, OR
@@ -509,11 +510,7 @@ fun sendHomeworkReportToTeacher(
          */
         if (
             queueOnFailure &&
-            context != null &&
-            homeworkType.contains(
-                "practice",
-                ignoreCase = true
-            )
+            context != null
         ) {
 
             val queued =

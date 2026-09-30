@@ -343,6 +343,8 @@ fun SpokenHomework(
         val finalReport = buildReport()
 
         sendHomeworkReportToTeacher(
+            context = context,
+            queueOnFailure = true,
             studentName = studentName,
             lessonName = name,
             homeworkType = "Spoken homework",
