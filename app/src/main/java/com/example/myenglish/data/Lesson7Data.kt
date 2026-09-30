@@ -304,7 +304,7 @@ object Lesson7BookData : BookLessonData {
 object Lesson7SpokenData {
 
     val sentences =
-        lesson7PracticeSentences
+        lesson7SpokenPracticeSentences
             .map {
                 SpokenHomeworkSentence(
                     it.first,
@@ -318,7 +318,7 @@ object Lesson7SpokenData {
 object Lesson7WrittenData {
 
     val sentences =
-        lesson7PracticeSentences
+        lesson7WrittenPracticeSentences
             .map {
                 WrittenHomeworkSentence(
                     it.first,
@@ -329,7 +329,11 @@ object Lesson7WrittenData {
 }
 
 
-private val lesson7PracticeSentences = arrayOf(
+/*
+ * One primary sentence for each numbered practice item
+ * in the book.
+ */
+private val lesson7SpokenPracticeSentences = arrayOf(
 
     "Eles jogam futebol neste dia." to
         "They play soccer on this day.",
@@ -397,8 +401,12 @@ private val lesson7PracticeSentences = arrayOf(
     "Você não estuda inglês sozinho?" to
         "Don't you study English alone?",
 
-    "Eu não estudo com alguns amigos." to
-        "I don't study with some friends.",
+    /*
+     * The source says "alguns amigos", but in this negative
+     * meaning the lesson's own SOME/ANY rule requires ANY.
+     */
+    "Eu não estudo com nenhum amigo." to
+        "I don't study with any friends.",
 
     "Meus amigos estudam comigo." to
         "My friends study with me.",
@@ -408,4 +416,97 @@ private val lesson7PracticeSentences = arrayOf(
 
     "Eu leio alguns livros à noite." to
         "I read some books at night."
+)
+
+
+/*
+ * Alternate versions selected from the slash options.
+ *
+ * PracticeData merges Spoken + Written, so these become
+ * additional practice sentences too.
+ */
+private val lesson7WrittenPracticeSentences = arrayOf(
+
+    "Eles tocam violão neste dia." to
+        "They play the guitar on this day.",
+
+    "Você vende alguns carros para mim?" to
+        "Do you sell any cars to me?",
+
+    "Ele não vende nenhum vinho naquela loja." to
+        "He doesn't sell any wine in that store.",
+
+    "Eu só durmo algumas tardes." to
+        "I only sleep some afternoons.",
+
+    "Onde ela joga futebol?" to
+        "Where does she play soccer?",
+
+    "Eles não vendem livros sobre matemática?" to
+        "Don't they sell any books about math?",
+
+    "Meu pai compra carros grandes." to
+        "My father buys big cars.",
+
+    "Sua mãe joga xadrez bem?" to
+        "Does your mother play chess well?",
+
+    "Meu irmão prefere ler." to
+        "My brother prefers to read.",
+
+    "Quanto refrigerante seu filho bebe?" to
+        "How much soda does your son drink?",
+
+    "Ele bebe bastante refrigerante, mas só quente." to
+        "He drinks a lot of soda, but only hot.",
+
+    "Ele quer comer peixe." to
+        "He wants to eat fish.",
+
+    "Meu professor ensina meus filhos." to
+        "My teacher teaches my children.",
+
+    /*
+     * No natural alternative was produced from the book's
+     * school/city substitution without changing the intended
+     * meaning, so keep this item stable.
+     */
+    "Quantos filhos vocês têm nesta casa?" to
+        "How many children do you have in this house?",
+
+    "Nós temos três filhos." to
+        "We have three children.",
+
+    "Seu filho joga futebol no fim de semana?" to
+        "Does your son play soccer on the weekend?",
+
+    "Eu trabalho com meu pai." to
+        "I work with my father.",
+
+    "Sua irmã não compra livros tristes." to
+        "Your sister doesn't buy sad books.",
+
+    "Como você vende aquilo?" to
+        "How do you sell that?",
+
+    "Ele bebe muito refrigerante." to
+        "He drinks a lot of soda.",
+
+    "Meus amigos falam chinês." to
+        "My friends speak Chinese.",
+
+    "Você não estuda inglês com nenhum amigo?" to
+        "Don't you study English with any friends?",
+
+    "Eu não estudo com você." to
+        "I don't study with you.",
+
+    "Meus amigos estudam na minha casa." to
+        "My friends study in my house.",
+
+    "Ele não aprende chinês na escola." to
+        "He doesn't learn Chinese at school.",
+
+    "Eu não leio nenhum livro à noite." to
+        "I don't read any books at night."
 )
