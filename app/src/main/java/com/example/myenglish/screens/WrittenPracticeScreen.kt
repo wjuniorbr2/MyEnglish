@@ -301,7 +301,28 @@ private fun WrittenPracticeCard(
             if (answer.isNotBlank()) {
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    text = practiceColoredAnswer(answer, sentence.english, writtenPracticeRed),
+                    text =
+                        if (ok) {
+                            buildAnnotatedString {
+                                val start = length
+                                append(answer)
+
+                                addStyle(
+                                    SpanStyle(
+                                        color =
+                                            writtenPracticeGreen
+                                    ),
+                                    start,
+                                    length
+                                )
+                            }
+                        } else {
+                            practiceColoredAnswer(
+                                answer,
+                                sentence.english,
+                                writtenPracticeRed
+                            )
+                        },
                     fontSize = 17.sp,
                     fontWeight = FontWeight.Bold
                 )

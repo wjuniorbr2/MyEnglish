@@ -352,6 +352,39 @@ fun BookScreen(
                 }
             }
             chunks.add(bookData.expressionsTitle.english)
+            when (lessonName) {
+
+                "Lesson 8" -> {
+                    chunks.add("ADJECTIVES")
+                    Lesson8BookData.adjectives.forEach {
+                        chunks.add(it.ttsText ?: it.english)
+                    }
+
+                    chunks.add("INTERROGATIVE PRONOUNS")
+                    Lesson8BookData.interrogativePronouns.forEach {
+                        chunks.add(it.ttsText ?: it.english)
+                    }
+                }
+
+                "Lesson 9" -> {
+                    chunks.add("ADJECTIVES")
+                    Lesson9BookData.adjectives.forEach {
+                        chunks.add(it.ttsText ?: it.english)
+                    }
+                }
+
+                "Lesson 10" -> {
+                    chunks.add("DEMONSTRATIVE PRONOUNS")
+                    Lesson10BookData.demonstrativePronouns.forEach {
+                        chunks.add(it.ttsText ?: it.english)
+                    }
+
+                    chunks.add("ADJECTIVES")
+                    Lesson10BookData.adjectives.forEach {
+                        chunks.add(it.ttsText ?: it.english)
+                    }
+                }
+            }
             bookData.expressions.forEach { chunks.add(it.ttsText ?: it.english) }
             chunks.add(bookData.grammarTitle.english)
 
@@ -569,6 +602,113 @@ fun BookScreen(
                 }
             }
 
+            when (lessonName) {
+
+                "Lesson 8" -> {
+
+                    FramedSection {
+                        SectionTitle(
+                            BookAudioItem(
+                                "ADJECTIVES",
+                                "",
+                                0, 0, 0, true
+                            )
+                        ) {
+                            speakBookText("ADJECTIVES")
+                        }
+
+                        WordGrid(
+                            Lesson8BookData.adjectives,
+                            3,
+                            ::playSegment
+                        )
+                    }
+
+                    FramedSection {
+                        SectionTitle(
+                            BookAudioItem(
+                                "INTERROGATIVE PRONOUNS",
+                                "",
+                                0, 0, 0, true
+                            )
+                        ) {
+                            speakBookText(
+                                "INTERROGATIVE PRONOUNS"
+                            )
+                        }
+
+                        WordGrid(
+                            Lesson8BookData.interrogativePronouns,
+                            2,
+                            ::playSegment
+                        )
+                    }
+                }
+
+
+                "Lesson 9" -> {
+
+                    FramedSection {
+                        SectionTitle(
+                            BookAudioItem(
+                                "ADJECTIVES",
+                                "",
+                                0, 0, 0, true
+                            )
+                        ) {
+                            speakBookText("ADJECTIVES")
+                        }
+
+                        WordGrid(
+                            Lesson9BookData.adjectives,
+                            3,
+                            ::playSegment
+                        )
+                    }
+                }
+
+
+                "Lesson 10" -> {
+
+                    FramedSection {
+                        SectionTitle(
+                            BookAudioItem(
+                                "DEMONSTRATIVE PRONOUNS",
+                                "",
+                                0, 0, 0, true
+                            )
+                        ) {
+                            speakBookText(
+                                "DEMONSTRATIVE PRONOUNS"
+                            )
+                        }
+
+                        WordGrid(
+                            Lesson10BookData.demonstrativePronouns,
+                            2,
+                            ::playSegment
+                        )
+                    }
+
+                    FramedSection {
+                        SectionTitle(
+                            BookAudioItem(
+                                "ADJECTIVES",
+                                "",
+                                0, 0, 0, true
+                            )
+                        ) {
+                            speakBookText("ADJECTIVES")
+                        }
+
+                        WordGrid(
+                            Lesson10BookData.adjectives,
+                            3,
+                            ::playSegment
+                        )
+                    }
+                }
+            }
             FramedSection {
                 SectionTitle(bookData.expressionsTitle) { playSegment(bookData.expressionsTitle) }
                 WordGrid(bookData.expressions, 2, ::playSegment)

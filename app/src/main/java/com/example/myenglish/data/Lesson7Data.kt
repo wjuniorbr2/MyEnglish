@@ -346,7 +346,7 @@ private val lesson7PracticeSentences = arrayOf(
     "Onde ela dorme?" to
         "Where does she sleep?",
 
-    "Eles não vendem nenhum livro sobre ciência?" to
+    "Eles não vendem livros sobre ciência?" to
         "Don't they sell any books about science?",
 
     "Meu pai compra muitos carros." to

@@ -6,9 +6,9 @@ object Lesson10BookData : BookLessonData {
 
     override val title = BookAudioItem("LESSON 10", "", 0, 0, 0, true)
     override val verbsTitle = BookAudioItem("VERBS", "", 0, 0, 0, true)
-    override val vocabularyTitle = BookAudioItem("VOCABULARY", "", 0, 0, 0, true)
+    override val vocabularyTitle = BookAudioItem("NOUNS", "", 0, 0, 0, true)
     override val expressionsTitle = BookAudioItem("EXPRESSIONS", "", 0, 0, 0, true)
-    override val grammarTitle = BookAudioItem("DEMONSTRATIVE PRONOUNS", "", 0, 0, 0, true)
+    override val grammarTitle = BookAudioItem("THE SEVEN DAYS OF THE WEEK", "", 0, 0, 0, true)
     override val alphabetTitle = Lesson1BookData.alphabetTitle
 
     override val grammarNoteText =
@@ -27,19 +27,35 @@ object Lesson10BookData : BookLessonData {
         BookAudioItem("to wash - washed", "lavar", 0, 0, 0, true)
     )
 
-    override val vocabulary = arrayOf(
-        BookAudioItem("bathroom", "banheiro com chuveiro", 0, 0, 0, true),
-        BookAudioItem("restroom", "banheiro sem chuveiro", 0, 0, 0, true),
-        BookAudioItem("toilet", "vaso sanitário, banheiro", 0, 0, 0, true),
-        BookAudioItem("shower", "banho", 0, 0, 0, true),
-        BookAudioItem("sink", "pia, tanque", 0, 0, 0, true),
-        BookAudioItem("towel", "toalha", 0, 0, 0, true),
-        BookAudioItem("roommate", "colega de quarto", 0, 0, 0, true),
+    val nouns = arrayOf(
+        BookAudioItem("bathroom", "banheiro (com chuveiro)", 0, 0, 0, true),
+        BookAudioItem("sink", "pia, tanque (de roupa)", 0, 0, 0, true),
         BookAudioItem("cash", "dinheiro, em dinheiro", 0, 0, 0, true),
+        BookAudioItem("restroom", "banheiro (sem chuveiro)", 0, 0, 0, true),
+        BookAudioItem("towel", "toalha", 0, 0, 0, true),
         BookAudioItem("dollar", "dólar", 0, 0, 0, true),
-        BookAudioItem("money", "dinheiro", 0, 0, 0, true),
+        BookAudioItem("toilet", "vaso sanitário, banheiro", 0, 0, 0, true),
+        BookAudioItem("roommate", "colega de quarto", 0, 0, 0, true),
         BookAudioItem("husband", "marido", 0, 0, 0, true),
-        BookAudioItem("wife", "esposa", 0, 0, 0, true),
+        BookAudioItem("shower", "banho", 0, 0, 0, true),
+        BookAudioItem("money", "dinheiro", 0, 0, 0, true),
+        BookAudioItem("wife", "esposa", 0, 0, 0, true)
+    )
+
+    val demonstrativePronouns = arrayOf(
+        BookAudioItem(
+            "these",
+            "estes, estas, esses, essas (plural of this)",
+            0, 0, 0, true
+        ),
+        BookAudioItem(
+            "those",
+            "aqueles, aquelas (plural of that)",
+            0, 0, 0, true
+        )
+    )
+
+    val adjectives = arrayOf(
         BookAudioItem("large", "grande", 0, 0, 0, true),
         BookAudioItem("little", "pequeno, diminutivo", 0, 0, 0, true),
         BookAudioItem("clean", "limpo, limpar", 0, 0, 0, true),
@@ -48,11 +64,32 @@ object Lesson10BookData : BookLessonData {
         BookAudioItem("dry", "seco", 0, 0, 0, true)
     )
 
+    override val vocabulary = nouns
+
     override val expressions = arrayOf(
-        BookAudioItem("these", "estes, estas, esses, essas", 0, 0, 0, true),
-        BookAudioItem("those", "aqueles, aquelas", 0, 0, 0, true),
-        BookAudioItem("to take a shower", "tomar banho de chuveiro", 0, 0, 0, true),
-        BookAudioItem("to take a bath", "tomar banho de banheira", 0, 0, 0, true),
+        BookAudioItem(
+            "to take a shower",
+            "tomar banho (de chuveiro)",
+            0, 0, 0, true
+        ),
+        BookAudioItem(
+            "to take a bath",
+            "tomar banho (de banheira)",
+            0, 0, 0, true
+        ),
+        BookAudioItem(
+            "to take a piss / to piss",
+            "mijar",
+            0, 0, 0, true
+        ),
+        BookAudioItem(
+            "to take a shit / to shit",
+            "cagar",
+            0, 0, 0, true
+        )
+    )
+
+    val daysOfWeek = arrayOf(
         BookAudioItem("on Monday", "na segunda-feira", 0, 0, 0, true),
         BookAudioItem("on Tuesday", "na terça-feira", 0, 0, 0, true),
         BookAudioItem("on Wednesday", "na quarta-feira", 0, 0, 0, true),
@@ -62,12 +99,7 @@ object Lesson10BookData : BookLessonData {
         BookAudioItem("on Sunday", "no domingo", 0, 0, 0, true)
     )
 
-    override val grammarSentences = arrayOf(
-        BookAudioItem("These dollars.", "Estes dólares.", 0, 0, 0, true),
-        BookAudioItem("Those dollars.", "Aqueles dólares.", 0, 0, 0, true),
-        BookAudioItem("I work on Monday.", "Eu trabalho na segunda-feira.", 0, 0, 0, true),
-        BookAudioItem("I work on Sunday.", "Eu trabalho no domingo.", 0, 0, 0, true)
-    )
+    override val grammarSentences = daysOfWeek
 
     override val alphabet = Lesson1BookData.alphabet
 }

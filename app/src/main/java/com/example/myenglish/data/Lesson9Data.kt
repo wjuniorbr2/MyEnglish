@@ -6,7 +6,7 @@ object Lesson9BookData : BookLessonData {
 
     override val title = BookAudioItem("LESSON 9", "", 0, 0, 0, true)
     override val verbsTitle = BookAudioItem("VERBS", "", 0, 0, 0, true)
-    override val vocabularyTitle = BookAudioItem("VOCABULARY", "", 0, 0, 0, true)
+    override val vocabularyTitle = BookAudioItem("NOUNS", "", 0, 0, 0, true)
     override val expressionsTitle = BookAudioItem("EXPRESSIONS", "", 0, 0, 0, true)
     override val grammarTitle = BookAudioItem("PERSONAL PRONOUNS", "", 0, 0, 0, true)
     override val alphabetTitle = Lesson1BookData.alphabetTitle
@@ -29,8 +29,8 @@ object Lesson9BookData : BookLessonData {
         BookAudioItem("to read - read - read", "ler", 0, 0, 0, true, "to read, red, red")
     )
 
-    override val vocabulary = arrayOf(
-        BookAudioItem("bank", "banco", 0, 0, 0, true),
+    val nouns = arrayOf(
+        BookAudioItem("bank", "banco (de dinheiro)", 0, 0, 0, true),
         BookAudioItem("boss", "chefe, patrão", 0, 0, 0, true),
         BookAudioItem("neighbor", "vizinho", 0, 0, 0, true),
         BookAudioItem("game", "jogo, brincadeira", 0, 0, 0, true),
@@ -41,11 +41,16 @@ object Lesson9BookData : BookLessonData {
         BookAudioItem("bicycle / bike", "bicicleta", 0, 0, 0, true),
         BookAudioItem("account", "conta", 0, 0, 0, true),
         BookAudioItem("dog", "cachorro", 0, 0, 0, true),
-        BookAudioItem("time", "tempo, hora, vez", 0, 0, 0, true),
-        BookAudioItem("far from", "longe de", 0, 0, 0, true),
+        BookAudioItem("time", "tempo, hora, vez", 0, 0, 0, true)
+    )
+
+    val adjectives = arrayOf(
+        BookAudioItem("far (from)", "longe (de)", 0, 0, 0, true),
         BookAudioItem("near", "perto de", 0, 0, 0, true),
         BookAudioItem("close to", "perto de, próximo a", 0, 0, 0, true)
     )
+
+    override val vocabulary = nouns
 
     override val expressions = arrayOf(
         BookAudioItem("last name", "sobrenome", 0, 0, 0, true),
@@ -59,6 +64,8 @@ object Lesson9BookData : BookLessonData {
         BookAudioItem("You - you - your - yours - yourself", "", 0, 0, 0, true),
         BookAudioItem("He - him - his - his - himself", "", 0, 0, 0, true),
         BookAudioItem("She - her - her - hers - herself", "", 0, 0, 0, true),
+        BookAudioItem("It - it - its - its - itself", "", 0, 0, 0, true),
+        BookAudioItem("You (plural) - you - your - yours - yourselves", "", 0, 0, 0, true),
         BookAudioItem("We - us - our - ours - ourselves", "", 0, 0, 0, true),
         BookAudioItem("They - them - their - theirs - themselves", "", 0, 0, 0, true)
     )

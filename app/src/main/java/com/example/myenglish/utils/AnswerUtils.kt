@@ -37,6 +37,9 @@ private fun normalizeLearnedAlternatives(text: String): String {
         .replace(Regex("\\bbike\\b"), "bicycle")
 
         // Natural location alternatives accepted for these learned contexts
+        .replace(Regex("\\bat the store\\b"), "in the store")
+        .replace(Regex("\\bat this store\\b"), "in this store")
+        .replace(Regex("\\bat that store\\b"), "in that store")
         .replace(Regex("\\bat the restaurant\\b"), "in the restaurant")
         .replace(Regex("\\bat this restaurant\\b"), "in this restaurant")
         .replace(Regex("\\bat that restaurant\\b"), "in that restaurant")

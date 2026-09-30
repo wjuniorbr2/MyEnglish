@@ -392,7 +392,33 @@ private fun ListeningPracticeCard(
             if (answer.isNotBlank()) {
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    text = listeningPracticeColoredAnswer(answer, sentence.english, listeningPracticeRed),
+                    text =
+                        if (
+                            isCorrectAnswer(
+                                answer,
+                                sentence.english
+                            )
+                        ) {
+                            buildAnnotatedString {
+                                val start = length
+                                append(answer)
+
+                                addStyle(
+                                    SpanStyle(
+                                        color =
+                                            listeningPracticeGreen
+                                    ),
+                                    start,
+                                    length
+                                )
+                            }
+                        } else {
+                            listeningPracticeColoredAnswer(
+                                answer,
+                                sentence.english,
+                                listeningPracticeRed
+                            )
+                        },
                     fontSize = 17.sp,
                     fontWeight = FontWeight.Bold
                 )

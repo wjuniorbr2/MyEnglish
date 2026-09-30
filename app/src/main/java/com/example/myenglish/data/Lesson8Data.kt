@@ -6,7 +6,7 @@ object Lesson8BookData : BookLessonData {
 
     override val title = BookAudioItem("LESSON 8", "", 0, 0, 0, true)
     override val verbsTitle = BookAudioItem("VERBS", "", 0, 0, 0, true)
-    override val vocabularyTitle = BookAudioItem("VOCABULARY", "", 0, 0, 0, true)
+    override val vocabularyTitle = BookAudioItem("NOUNS", "", 0, 0, 0, true)
     override val expressionsTitle = BookAudioItem("EXPRESSIONS", "", 0, 0, 0, true)
     override val grammarTitle = BookAudioItem("GRAMMAR", "", 0, 0, 0, true)
     override val alphabetTitle = Lesson1BookData.alphabetTitle
@@ -29,19 +29,27 @@ object Lesson8BookData : BookLessonData {
         BookAudioItem("to want - wanted", "querer", 0, 0, 0, true)
     )
 
-    override val vocabulary = arrayOf(
+    val nouns = arrayOf(
         BookAudioItem("restaurant", "restaurante", 0, 0, 0, true),
         BookAudioItem("volleyball", "vôlei", 0, 0, 0, true),
-        BookAudioItem("tennis", "tênis", 0, 0, 0, true),
-        BookAudioItem("basketball", "basquete", 0, 0, 0, true),
         BookAudioItem("piano", "piano", 0, 0, 0, true),
-        BookAudioItem("violin", "violino", 0, 0, 0, true),
-        BookAudioItem("every", "todo(s), cada", 0, 0, 0, true),
-        BookAudioItem("next", "próximo, que vem", 0, 0, 0, true),
-        BookAudioItem("last", "passado, último", 0, 0, 0, true),
-        BookAudioItem("who", "quem", 0, 0, 0, true),
-        BookAudioItem("when", "quando", 0, 0, 0, true)
+        BookAudioItem("tennis", "tênis (esporte)", 0, 0, 0, true),
+        BookAudioItem("basketball", "basquete", 0, 0, 0, true),
+        BookAudioItem("violin", "violino", 0, 0, 0, true)
     )
+
+    val adjectives = arrayOf(
+        BookAudioItem("every", "todo(s), cada", 0, 0, 0, true),
+        BookAudioItem("next", "próximo, que vem, seguinte", 0, 0, 0, true),
+        BookAudioItem("last", "passado, último", 0, 0, 0, true)
+    )
+
+    val interrogativePronouns = arrayOf(
+        BookAudioItem("Who", "quem", 0, 0, 0, true),
+        BookAudioItem("When", "quando", 0, 0, 0, true)
+    )
+
+    override val vocabulary = nouns
 
     override val expressions = arrayOf(
         BookAudioItem("for breakfast", "no/para o café da manhã", 0, 0, 0, true),
