@@ -528,7 +528,7 @@ object Lesson7ListeningData {
             "Sentence 30",
             "Your people prefer meat than fish.",
             183620,
-            187715
+            188780
         )
     )
 }

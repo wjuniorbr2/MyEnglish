@@ -72,6 +72,7 @@ fun AppRoot() {
     }
 
     fun currentListeningNumber(): Int {
+
         return when (screen) {
             "homework9_2" -> 2
             else -> 1
@@ -360,6 +361,27 @@ fun AppRoot() {
     }
 
     BackHandler(enabled = screen != "home") {
+
+        if (
+            screen == "homework9_1" ||
+            screen == "homework9_2"
+        ) {
+            screen =
+                "listeningHomeworkChoice"
+
+            return@BackHandler
+        }
+
+
+        if (
+            screen ==
+            "listeningHomeworkChoice"
+        ) {
+            screen = "lesson"
+
+            return@BackHandler
+        }
+
         if (screen == "homework") {
             screen = "lesson"
         } else if (screen == "writtenHomework") {
@@ -508,7 +530,17 @@ fun AppRoot() {
                             currentListeningNumber()
                         )
                     },
-                    back = { screen = "lesson" }
+                    back = {
+                        screen =
+                            if (
+                                activeHomeworkLesson == "Lesson 9" &&
+                                screen.startsWith("homework9_")
+                            ) {
+                                "listeningHomeworkChoice"
+                            } else {
+                                "lesson"
+                            }
+                    }
                 )
             }
 

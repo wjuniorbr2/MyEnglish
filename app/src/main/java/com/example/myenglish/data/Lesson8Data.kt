@@ -285,7 +285,7 @@ object Lesson8ListeningData {
             "Sentence 30",
             "They didn't understand what I wanted to sell.",
             183790,
-            188250
+            188570
         )
     )
 }
