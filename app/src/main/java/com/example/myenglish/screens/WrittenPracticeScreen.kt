@@ -388,34 +388,71 @@ private fun practiceTokens(text: String): List<String> = text.trim().split(" ").
 
 private fun practiceUnderlineToken(token: String): String = "____" + token.takeLastWhile { !it.isLetterOrDigit() }
 
-private fun practiceColoredAnswer(answer: String, expected: String, wrongColor: Color) = buildAnnotatedString {
-    val expectedWords = cleanAnswer(expected).split(" ").filter { it.isNotBlank() }
-    val ranges = practiceWordRanges(answer)
-    var expectedCursor = 0
+private fun practiceColoredAnswer(
+    answer: String,
+    expected: String,
+    wrongColor: Color
+) = buildAnnotatedString {
 
-    for (range in ranges) {
-        val rawToken = answer.substring(range.first, range.last)
-        val studentParts = cleanAnswer(rawToken).split(" ").filter { it.isNotBlank() }
-        val endCursor = expectedCursor + studentParts.size
-        val matches = studentParts.isNotEmpty() &&
-                endCursor <= expectedWords.size &&
-                expectedWords.subList(expectedCursor, endCursor) == studentParts
+    val feedback =
+        com.example.myenglish.utils
+            .analyzeAnswerFeedback(
+                answer,
+                expected
+            )
 
-        val start = length
-        append(rawToken)
-        val end = length
+    var sourceCursor = 0
 
-        if (studentParts.isNotEmpty() && !matches) {
-            addStyle(SpanStyle(color = wrongColor), start, end)
+    feedback.spans.forEach { span ->
+
+        repeat(span.missingBefore) {
+            appendPracticeMissingUnderline(
+                wrongColor
+            )
         }
 
-        append(" ")
-        expectedCursor += studentParts.size.coerceAtLeast(1)
+        if (sourceCursor < span.start) {
+            append(
+                answer.substring(
+                    sourceCursor,
+                    span.start
+                )
+            )
+        }
+
+        val styleStart = length
+
+        append(
+            answer.substring(
+                span.start,
+                span.endExclusive
+            )
+        )
+
+        if (!span.correct) {
+            addStyle(
+                SpanStyle(
+                    color = wrongColor
+                ),
+                styleStart,
+                length
+            )
+        }
+
+        sourceCursor =
+            span.endExclusive
     }
 
-    while (expectedCursor < expectedWords.size) {
-        appendPracticeMissingUnderline(wrongColor)
-        expectedCursor++
+    if (sourceCursor < answer.length) {
+        append(
+            answer.substring(sourceCursor)
+        )
+    }
+
+    repeat(feedback.missingAfter) {
+        appendPracticeMissingUnderline(
+            wrongColor
+        )
     }
 }
 

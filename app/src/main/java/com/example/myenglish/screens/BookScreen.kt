@@ -791,11 +791,25 @@ fun BookScreen(
                     fontSize = 14
                 )
             }
-            AlphabetGrid(
-                items = bottomItems,
-                play = ::playBottomItem,
-                columns = if (useNumberSection) 4 else 7
-            )
+            if (useAdvancedNumberSection) {
+
+                AdvancedNumberGrid(
+                    items = bottomItems,
+                    play = ::playBottomItem
+                )
+
+            } else {
+
+                AlphabetGrid(
+                    items = bottomItems,
+                    play = ::playBottomItem,
+                    columns =
+                        if (useBasicNumberSection)
+                            4
+                        else
+                            7
+                )
+            }
 
             Spacer(Modifier.height(14.dp))
             ArtButton(
@@ -958,6 +972,252 @@ private fun WordCell(item: BookAudioItem, modifier: Modifier, play: (BookAudioIt
         if (item.translation.isNotEmpty()) {
             Text(text = item.translation, color = Color(0xFFE0E0E0), fontSize = 11.sp, fontWeight = FontWeight.Normal, lineHeight = 13.sp)
         }
+    }
+}
+
+@Composable
+private fun AdvancedNumberGrid(
+    items: Array<BookAudioItem>,
+    play: (BookAudioItem) -> Unit
+) {
+
+    /*
+     * 20-90:
+     * short enough for the familiar 4-column layout.
+     */
+    val tens =
+        items.take(8)
+
+    var index = 0
+
+    while (index < tens.size) {
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement =
+                Arrangement.spacedBy(4.dp)
+        ) {
+
+            repeat(4) { column ->
+
+                val itemIndex =
+                    index + column
+
+                if (itemIndex < tens.size) {
+
+                    AdvancedNumberCell(
+                        item = tens[itemIndex],
+                        modifier =
+                            Modifier.weight(1f),
+                        play = play,
+                        mode = 0
+                    )
+
+                } else {
+
+                    Spacer(
+                        Modifier.weight(1f)
+                    )
+                }
+            }
+        }
+
+        Spacer(
+            Modifier.height(5.dp)
+        )
+
+        index += 4
+    }
+
+
+    /*
+     * 100 / 120 / 1100 / 4500:
+     * two columns give both the digits and written form room.
+     */
+    val hundreds =
+        items
+            .drop(8)
+            .take(4)
+
+    index = 0
+
+    while (index < hundreds.size) {
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement =
+                Arrangement.spacedBy(6.dp)
+        ) {
+
+            repeat(2) { column ->
+
+                val itemIndex =
+                    index + column
+
+                if (
+                    itemIndex <
+                    hundreds.size
+                ) {
+
+                    AdvancedNumberCell(
+                        item =
+                            hundreds[itemIndex],
+                        modifier =
+                            Modifier.weight(1f),
+                        play = play,
+                        mode = 1
+                    )
+
+                } else {
+
+                    Spacer(
+                        Modifier.weight(1f)
+                    )
+                }
+            }
+        }
+
+        Spacer(
+            Modifier.height(6.dp)
+        )
+
+        index += 2
+    }
+
+
+    /*
+     * Thousands through trillion:
+     * one full-width row each.
+     *
+     * This prevents numbers such as
+     * 1,000,000,000,000 from wrapping vertically.
+     */
+    items
+        .drop(12)
+        .forEach { item ->
+
+            AdvancedNumberCell(
+                item = item,
+                modifier =
+                    Modifier.fillMaxWidth(),
+                play = play,
+                mode = 2
+            )
+
+            Spacer(
+                Modifier.height(6.dp)
+            )
+        }
+}
+
+
+@Composable
+private fun AdvancedNumberCell(
+    item: BookAudioItem,
+    modifier: Modifier,
+    play: (BookAudioItem) -> Unit,
+    mode: Int
+) {
+
+    val numberFontSize =
+        when {
+
+            mode == 0 ->
+                20.sp
+
+            item.english.length >= 15 ->
+                15.sp
+
+            item.english.length >= 11 ->
+                17.sp
+
+            else ->
+                20.sp
+        }
+
+
+    val translationFontSize =
+        when (mode) {
+
+            0 ->
+                8.sp
+
+            1 ->
+                10.sp
+
+            else ->
+                11.sp
+        }
+
+
+    Column(
+        modifier =
+            modifier
+                .background(
+                    darkPanelColor,
+                    RoundedCornerShape(8.dp)
+                )
+                .border(
+                    3.dp,
+                    frameOuterColor,
+                    RoundedCornerShape(8.dp)
+                )
+                .padding(2.dp)
+                .border(
+                    1.dp,
+                    frameInnerColor,
+                    RoundedCornerShape(6.dp)
+                )
+                .clickable {
+                    play(item)
+                }
+                .padding(
+                    horizontal =
+                        if (mode == 2)
+                            10.dp
+                        else
+                            4.dp,
+                    vertical = 7.dp
+                ),
+
+        horizontalAlignment =
+            Alignment.CenterHorizontally
+    ) {
+
+        Text(
+            text = item.english,
+            color = Color.White,
+            fontSize = numberFontSize,
+            fontWeight = FontWeight.Black,
+            maxLines = 1,
+            softWrap = false,
+            textAlign = TextAlign.Center,
+            modifier =
+                Modifier.fillMaxWidth()
+        )
+
+
+        Spacer(
+            Modifier.height(2.dp)
+        )
+
+
+        Text(
+            text = item.translation,
+            color = Color(0xFFE0E0E0),
+            fontSize =
+                translationFontSize,
+            maxLines =
+                if (mode == 1)
+                    2
+                else
+                    1,
+            softWrap =
+                mode == 1,
+            textAlign = TextAlign.Center,
+            modifier =
+                Modifier.fillMaxWidth()
+        )
     }
 }
 

@@ -731,44 +731,66 @@ private fun applyExpectedPunctuation(raw: String, expected: String): String {
     return firstUpper + punctuation
 }
 
-private fun coloredAnswer(answer: String, expected: String) = buildAnnotatedString {
-    val expectedWords = cleanAnswer(expected).split(" ").filter { it.isNotBlank() }
-    val studentRanges = wordRanges(answer)
-    val studentWords = studentRanges.map { cleanAnswer(answer.substring(it.first, it.last)) }
-    val matchMap = matchingStudentToExpected(studentWords, expectedWords)
+private fun coloredAnswer(
+    answer: String,
+    expected: String
+) = buildAnnotatedString {
 
-    var expectedCursor = 0
-    var i = 0
+    val feedback =
+        com.example.myenglish.utils
+            .analyzeAnswerFeedback(
+                answer,
+                expected
+            )
 
-    while (i < studentRanges.size) {
-        val range = studentRanges[i]
-        val studentWord = studentWords[i]
-        val expectedIndex = matchMap[i]
+    var sourceCursor = 0
 
-        if (expectedIndex != null && expectedIndex >= expectedCursor) {
-            while (expectedCursor < expectedIndex && noWrongWordCanFillExpectedSlot(i, expectedIndex, matchMap)) {
-                appendMissingUnderline()
-                expectedCursor++
-            }
+    feedback.spans.forEach { span ->
+
+        repeat(span.missingBefore) {
+            appendMissingUnderline()
         }
 
-        val start = length
-        append(answer.substring(range.first, range.last))
-        val end = length
-
-        if (studentWord.isNotBlank() && expectedIndex == null) {
-            addStyle(SpanStyle(color = errorRed), start, end)
-            if (expectedCursor < expectedWords.size) expectedCursor++
+        if (sourceCursor < span.start) {
+            append(
+                answer.substring(
+                    sourceCursor,
+                    span.start
+                )
+            )
         }
 
-        append(" ")
-        if (expectedIndex != null && expectedIndex >= expectedCursor) expectedCursor = expectedIndex + 1
-        i++
+        val styleStart = length
+
+        append(
+            answer.substring(
+                span.start,
+                span.endExclusive
+            )
+        )
+
+        if (!span.correct) {
+            addStyle(
+                SpanStyle(
+                    color = errorRed
+                ),
+                styleStart,
+                length
+            )
+        }
+
+        sourceCursor =
+            span.endExclusive
     }
 
-    while (expectedCursor < expectedWords.size) {
+    if (sourceCursor < answer.length) {
+        append(
+            answer.substring(sourceCursor)
+        )
+    }
+
+    repeat(feedback.missingAfter) {
         appendMissingUnderline()
-        expectedCursor++
     }
 }
 
