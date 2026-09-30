@@ -1,5 +1,7 @@
 package com.example.myenglish.data
 
+import com.example.myenglish.R
+
 object Lesson10BookData : BookLessonData {
     override val bookAudioResId = 0
     override val alphabetAudioResId = Lesson1BookData.ALPHABET_AUDIO_RES_ID
@@ -103,6 +105,127 @@ object Lesson10BookData : BookLessonData {
 
     override val alphabet = Lesson1BookData.alphabet
 }
+
+object Lesson10ListeningData {
+
+    val AUDIO_RES_ID = R.raw.lesson10
+
+    val sentences = arrayOf(
+
+        HomeworkSentence(
+            "Sentence 1",
+            "He needs to work with me on Thursday.",
+            6400,
+            11370
+        ),
+
+        HomeworkSentence(
+            "Sentence 2",
+            "Where did he go on Sunday?",
+            12250,
+            16395
+        ),
+
+        HomeworkSentence(
+            "Sentence 3",
+            "I washed my dirty car last month.",
+            17150,
+            22350
+        ),
+
+        HomeworkSentence(
+            "Sentence 4",
+            "Did she go very far?",
+            23160,
+            27300
+        ),
+
+        HomeworkSentence(
+            "Sentence 5",
+            "I read a very large book with Chinese words.",
+            28030,
+            34140
+        ),
+
+        HomeworkSentence(
+            "Sentence 6",
+            "We don't need to buy a new table, we have ours.",
+            34780,
+            39965
+        ),
+
+        HomeworkSentence(
+            "Sentence 7",
+            "John prefers to wash the plates in the sink.",
+            40540,
+            46730
+        ),
+
+        HomeworkSentence(
+            "Sentence 8",
+            "Who cleans the restroom in this restaurant?",
+            47800,
+            52780
+        ),
+
+        HomeworkSentence(
+            "Sentence 9",
+            "Does she have cash to buy this large house?",
+            53590,
+            59325
+        ),
+
+        HomeworkSentence(
+            "Sentence 10",
+            "No, she only has money for the little one.",
+            60480,
+            66070
+        ),
+
+        HomeworkSentence(
+            "Sentence 11",
+            "They only sell towels here.",
+            67010,
+            71825
+        ),
+
+        HomeworkSentence(
+            "Sentence 12",
+            "These houses have many windows and doors.",
+            72700,
+            77315
+        ),
+
+        HomeworkSentence(
+            "Sentence 13",
+            "We came from our house to this restaurant.",
+            77930,
+            83200
+        ),
+
+        HomeworkSentence(
+            "Sentence 14",
+            "See ya, I need to take a shower now.",
+            83920,
+            88525
+        ),
+
+        HomeworkSentence(
+            "Sentence 15",
+            "Mary didn't like to poop in this dirty toilet.",
+            89380,
+            94900
+        ),
+
+        HomeworkSentence(
+            "Sentence 16",
+            "He needs to pee, he drank a lot.",
+            95620,
+            100040
+        )
+    )
+}
+
 
 object Lesson10SpokenData {
 

@@ -5,34 +5,56 @@ import android.content.Context
 object HomeworkData {
 
     fun sentencesForLesson(
-        lessonName: String
+        lessonName: String,
+        listeningNumber: Int = 1
     ): Array<HomeworkSentence> {
 
-        val sentences = when (lessonName) {
-            "Lesson 1" -> Lesson1ListeningData.sentences
-            "Lesson 2" -> Lesson2ListeningData.sentences
-            "Lesson 3" -> Lesson3ListeningData.sentences
-            "Lesson 4" -> Lesson4ListeningData.sentences
-            "Lesson 5" -> Lesson5ListeningData.sentences
-            "Lesson 6" -> Lesson6ListeningData.sentences
-            "Lesson 7" -> Lesson7ListeningData.sentences
-            else -> emptyArray()
-        }
+        val sentences =
+            when {
 
+                lessonName == "Lesson 9" &&
+                        listeningNumber == 2 ->
+                    Lesson9Listening2Data.sentences
 
+                else ->
+                    when (lessonName) {
 
-        /*
-         * Listening homework is tied to a fixed numbered
-         * recording.
-         *
-         * NEVER remove sentences here after audio timing
-         * has been assigned. Filtering one phrase shifts
-         * every following audio segment.
-         *
-         * Curriculum filtering remains appropriate for
-         * generated Written/Spoken material, but not for
-         * these exact listening recordings.
-         */
+                        "Lesson 1" ->
+                            Lesson1ListeningData.sentences
+
+                        "Lesson 2" ->
+                            Lesson2ListeningData.sentences
+
+                        "Lesson 3" ->
+                            Lesson3ListeningData.sentences
+
+                        "Lesson 4" ->
+                            Lesson4ListeningData.sentences
+
+                        "Lesson 5" ->
+                            Lesson5ListeningData.sentences
+
+                        "Lesson 6" ->
+                            Lesson6ListeningData.sentences
+
+                        "Lesson 7" ->
+                            Lesson7ListeningData.sentences
+
+                        "Lesson 8" ->
+                            Lesson8ListeningData.sentences
+
+                        "Lesson 9" ->
+                            Lesson9ListeningData.sentences
+
+                        "Lesson 10" ->
+                            Lesson10ListeningData.sentences
+
+                        else ->
+                            emptyArray()
+                    }
+            }
+
+        // Fixed numbered recordings: never filter this list.
         return sentences
             .mapIndexed { index, sentence ->
                 sentence.copy(
@@ -42,23 +64,57 @@ object HomeworkData {
             .toTypedArray()
     }
 
+
     fun audioResIdForLesson(
         context: Context,
-        lessonName: String
+        lessonName: String,
+        listeningNumber: Int = 1
     ): Int {
 
-        return when (lessonName) {
-            "Lesson 1" -> Lesson1ListeningData.AUDIO_RES_ID
-            "Lesson 2" -> Lesson2ListeningData.AUDIO_RES_ID
-            "Lesson 3" -> Lesson3ListeningData.AUDIO_RES_ID
-            "Lesson 4" -> Lesson4ListeningData.AUDIO_RES_ID
-            "Lesson 5" -> Lesson5ListeningData.AUDIO_RES_ID
-            "Lesson 6" -> Lesson6ListeningData.AUDIO_RES_ID
-            "Lesson 7" -> Lesson7ListeningData.AUDIO_RES_ID
-            else -> 0
+        return when {
+
+            lessonName == "Lesson 9" &&
+                    listeningNumber == 2 ->
+                Lesson9Listening2Data.AUDIO_RES_ID
+
+            else ->
+                when (lessonName) {
+
+                    "Lesson 1" ->
+                        Lesson1ListeningData.AUDIO_RES_ID
+
+                    "Lesson 2" ->
+                        Lesson2ListeningData.AUDIO_RES_ID
+
+                    "Lesson 3" ->
+                        Lesson3ListeningData.AUDIO_RES_ID
+
+                    "Lesson 4" ->
+                        Lesson4ListeningData.AUDIO_RES_ID
+
+                    "Lesson 5" ->
+                        Lesson5ListeningData.AUDIO_RES_ID
+
+                    "Lesson 6" ->
+                        Lesson6ListeningData.AUDIO_RES_ID
+
+                    "Lesson 7" ->
+                        Lesson7ListeningData.AUDIO_RES_ID
+
+                    "Lesson 8" ->
+                        Lesson8ListeningData.AUDIO_RES_ID
+
+                    "Lesson 9" ->
+                        Lesson9ListeningData.AUDIO_RES_ID
+
+                    "Lesson 10" ->
+                        Lesson10ListeningData.AUDIO_RES_ID
+
+                    else ->
+                        0
+                }
         }
     }
-
 
     fun spokenSentencesForLesson(
         lessonName: String
@@ -123,7 +179,13 @@ object HomeworkData {
     fun hasListeningHomework(
         lessonName: String
     ): Boolean {
-        return lessonNumber(lessonName) in 1..7
+        return lessonNumber(lessonName) in 1..10
+    }
+
+    fun hasSecondListeningHomework(
+        lessonName: String
+    ): Boolean {
+        return lessonName == "Lesson 9"
     }
 
     fun hasSpokenHomework(

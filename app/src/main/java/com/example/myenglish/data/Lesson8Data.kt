@@ -1,5 +1,7 @@
 package com.example.myenglish.data
 
+import com.example.myenglish.R
+
 object Lesson8BookData : BookLessonData {
     override val bookAudioResId = 0
     override val alphabetAudioResId = Lesson1BookData.ALPHABET_AUDIO_RES_ID
@@ -69,6 +71,225 @@ object Lesson8BookData : BookLessonData {
 
     override val alphabet = Lesson1BookData.alphabet
 }
+
+object Lesson8ListeningData {
+
+    val AUDIO_RES_ID = R.raw.lesson8
+
+    val sentences = arrayOf(
+
+        HomeworkSentence(
+            "Sentence 1",
+            "We don't like to eat eggs for breakfast.",
+            6460,
+            11265
+        ),
+
+        HomeworkSentence(
+            "Sentence 2",
+            "This door never opens at night, it only opens in the morning.",
+            11920,
+            18845
+        ),
+
+        HomeworkSentence(
+            "Sentence 3",
+            "Who do you need to speak with?",
+            19450,
+            24025
+        ),
+
+        HomeworkSentence(
+            "Sentence 4",
+            "Where did you play basketball last week?",
+            24850,
+            30095
+        ),
+
+        HomeworkSentence(
+            "Sentence 5",
+            "I also wanna eat in the restaurant today.",
+            30680,
+            36320
+        ),
+
+        HomeworkSentence(
+            "Sentence 6",
+            "He ate two eggs with butter.",
+            37230,
+            42080
+        ),
+
+        HomeworkSentence(
+            "Sentence 7",
+            "Dani didn't play in my school.",
+            42650,
+            47350
+        ),
+
+        HomeworkSentence(
+            "Sentence 8",
+            "They drank more beer than you at the restaurant.",
+            48040,
+            53445
+        ),
+
+        HomeworkSentence(
+            "Sentence 9",
+            "When do you have to finish this file?",
+            54250,
+            59595
+        ),
+
+        HomeworkSentence(
+            "Sentence 10",
+            "I studied Chinese yesterday with my sister.",
+            60620,
+            65995
+        ),
+
+        HomeworkSentence(
+            "Sentence 11",
+            "We didn't learn this word here.",
+            66690,
+            70845
+        ),
+
+        HomeworkSentence(
+            "Sentence 12",
+            "He liked the game last year very much.",
+            71400,
+            78945
+        ),
+
+        HomeworkSentence(
+            "Sentence 13",
+            "She wanted to go to school but he didn't.",
+            79520,
+            84900
+        ),
+
+        HomeworkSentence(
+            "Sentence 14",
+            "Next week I wanna learn English.",
+            85480,
+            88595
+        ),
+
+        HomeworkSentence(
+            "Sentence 15",
+            "Did you understand the teacher yesterday?",
+            89440,
+            94630
+        ),
+
+        HomeworkSentence(
+            "Sentence 16",
+            "Aisha doesn't come to class alone.",
+            95310,
+            100300
+        ),
+
+        HomeworkSentence(
+            "Sentence 17",
+            "I spoke with your friend at the mall.",
+            100950,
+            106660
+        ),
+
+        HomeworkSentence(
+            "Sentence 18",
+            "Did your sister like the violin room?",
+            107760,
+            113685
+        ),
+
+        HomeworkSentence(
+            "Sentence 19",
+            "Yes she did.",
+            114860,
+            118640
+        ),
+
+        HomeworkSentence(
+            "Sentence 20",
+            "I understand less words than my teacher.",
+            119410,
+            124230
+        ),
+
+        HomeworkSentence(
+            "Sentence 21",
+            "Did your car come from Brazil?",
+            125050,
+            130090
+        ),
+
+        HomeworkSentence(
+            "Sentence 22",
+            "Yes, it comes from there.",
+            130760,
+            135435
+        ),
+
+        HomeworkSentence(
+            "Sentence 23",
+            "He always ate here but today he wants to eat in the restaurant.",
+            136050,
+            142790
+        ),
+
+        HomeworkSentence(
+            "Sentence 24",
+            "How much wine does Junior wanna drink next dinner?",
+            143380,
+            149205
+        ),
+
+        HomeworkSentence(
+            "Sentence 25",
+            "Don't worry, he doesn't like it.",
+            150010,
+            154895
+        ),
+
+        HomeworkSentence(
+            "Sentence 26",
+            "My child drank a lot of water everyday.",
+            155470,
+            161240
+        ),
+
+        HomeworkSentence(
+            "Sentence 27",
+            "Next class the teacher wants to speak about beautiful and hot countries.",
+            161670,
+            168845
+        ),
+
+        HomeworkSentence(
+            "Sentence 28",
+            "Your son wanted to play the guitar in my house.",
+            169550,
+            176140
+        ),
+
+        HomeworkSentence(
+            "Sentence 29",
+            "It only ate the meat but not the rice.",
+            177100,
+            183125
+        ),
+
+        HomeworkSentence(
+            "Sentence 30",
+            "They didn't understand what I wanted to sell.",
+            183790,
+            188250
+        )
+    )
+}
+
 
 object Lesson8SpokenData {
 

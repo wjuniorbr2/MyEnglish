@@ -59,19 +59,87 @@ fun AppRoot() {
         resetAttemptLists(sentenceCount, answers, plays, hints, firstCorrect)
     }
 
+    fun listeningAttemptName(
+        lessonName: String,
+        listeningNumber: Int = 1
+    ): String {
+
+        return if (lessonName == "Lesson 9") {
+            "$lessonName Listening $listeningNumber"
+        } else {
+            lessonName
+        }
+    }
+
+    fun currentListeningNumber(): Int {
+        return when (screen) {
+            "homework9_2" -> 2
+            else -> 1
+        }
+    }
+
     fun saveCurrentAttempt() {
-        saveAttempt(prefs, activeHomeworkLesson, submitStep, score, message, answers, plays, hints, firstCorrect)
+
+        saveAttempt(
+            prefs,
+            listeningAttemptName(
+                activeHomeworkLesson,
+                currentListeningNumber()
+            ),
+            submitStep,
+            score,
+            message,
+            answers,
+            plays,
+            hints,
+            firstCorrect
+        )
     }
 
-    fun clearCurrentAttempt(lessonName: String) {
-        clearAttempt(prefs, lessonName)
+    fun clearCurrentAttempt(
+        lessonName: String,
+        listeningNumber: Int = 1
+    ) {
+
+        clearAttempt(
+            prefs,
+            listeningAttemptName(
+                lessonName,
+                listeningNumber
+            )
+        )
     }
 
-    fun restoreCurrentAttempt(lessonName: String, sentenceCount: Int): Boolean {
-        val restoredAttempt = restoreAttempt(prefs, lessonName, sentenceCount, answers, plays, hints, firstCorrect) ?: return false
-        submitStep = restoredAttempt.submitStep
-        score = restoredAttempt.score
-        message = restoredAttempt.message
+    fun restoreCurrentAttempt(
+        lessonName: String,
+        listeningNumber: Int,
+        sentenceCount: Int
+    ): Boolean {
+
+        val restoredAttempt =
+            restoreAttempt(
+                prefs,
+                listeningAttemptName(
+                    lessonName,
+                    listeningNumber
+                ),
+                sentenceCount,
+                answers,
+                plays,
+                hints,
+                firstCorrect
+            )
+                ?: return false
+
+        submitStep =
+            restoredAttempt.submitStep
+
+        score =
+            restoredAttempt.score
+
+        message =
+            restoredAttempt.message
+
         return true
     }
 
@@ -79,13 +147,37 @@ fun AppRoot() {
         resetAttempt(HomeworkData.sentencesForLesson("Lesson 1").size)
     }
 
-    fun listeningDoneKey(lessonName: String) = lessonName.lowercase().replace(" ", "_") + "_listening_done"
+    fun listeningDoneKey(
+        lessonName: String,
+        listeningNumber: Int = 1
+    ): String {
+
+        return listeningAttemptName(
+            lessonName,
+            listeningNumber
+        )
+            .lowercase()
+            .replace(" ", "_") +
+                "_listening_done"
+    }
+
     fun writtenDoneKey(lessonName: String) = lessonName.lowercase().replace(" ", "_") + "_written_done"
     fun spokenDoneKey(lessonName: String) = lessonName.lowercase().replace(" ", "_") + "_spoken_done"
 
-    fun listeningDoneForLesson(lessonName: String): Boolean {
+    fun listeningDoneForLesson(
+        lessonName: String,
+        listeningNumber: Int = 1
+    ): Boolean {
+
         doneVersion
-        return prefs.getBoolean(listeningDoneKey(lessonName), false)
+
+        return prefs.getBoolean(
+            listeningDoneKey(
+                lessonName,
+                listeningNumber
+            ),
+            false
+        )
     }
 
     fun writtenDoneForLesson(lessonName: String): Boolean {
@@ -98,10 +190,27 @@ fun AppRoot() {
         return prefs.getBoolean(spokenDoneKey(lessonName), false)
     }
 
-    fun markListeningDone(lessonName: String) {
-        prefs.edit().putBoolean(listeningDoneKey(lessonName), true).apply()
+    fun markListeningDone(
+        lessonName: String,
+        listeningNumber: Int = 1
+    ) {
+
+        prefs.edit()
+            .putBoolean(
+                listeningDoneKey(
+                    lessonName,
+                    listeningNumber
+                ),
+                true
+            )
+            .apply()
+
         doneVersion++
-        clearCurrentAttempt(lessonName)
+
+        clearCurrentAttempt(
+            lessonName,
+            listeningNumber
+        )
     }
 
     fun markWrittenDone(lessonName: String) {
@@ -114,20 +223,66 @@ fun AppRoot() {
         doneVersion++
     }
 
-    fun openListeningHomework() {
-        val sentences = HomeworkData.sentencesForLesson(selectedLesson)
-        activeHomeworkLesson = selectedLesson
-        val restored = restoreCurrentAttempt(selectedLesson, sentences.size)
-        if (!restored || submitStep == 2 || answers.size != sentences.size) {
+    fun openListeningHomeworkNumber(
+        listeningNumber: Int
+    ) {
+
+        val sentences =
+            HomeworkData.sentencesForLesson(
+                selectedLesson,
+                listeningNumber
+            )
+
+        activeHomeworkLesson =
+            selectedLesson
+
+        val restored =
+            restoreCurrentAttempt(
+                selectedLesson,
+                listeningNumber,
+                sentences.size
+            )
+
+        if (
+            !restored ||
+            submitStep == 2 ||
+            answers.size != sentences.size
+        ) {
             resetAttempt(sentences.size)
             submitStep = 0
             score = 0
             message = ""
             report = ""
         }
+
         returnToHomeworkScreen = null
         returnToPracticeScreen = null
-        screen = "homework"
+
+        screen =
+            if (selectedLesson == "Lesson 9") {
+                "homework9_$listeningNumber"
+            } else {
+                "homework"
+            }
+    }
+
+    fun openListeningHomework() {
+
+        activeHomeworkLesson =
+            selectedLesson
+
+        if (
+            HomeworkData
+                .hasSecondListeningHomework(
+                    selectedLesson
+                )
+        ) {
+            returnToHomeworkScreen = null
+            returnToPracticeScreen = null
+            screen = "listeningHomeworkChoice"
+        } else {
+            openListeningHomeworkNumber(1)
+        }
     }
 
     fun openWrittenHomework() {
@@ -266,7 +421,21 @@ fun AppRoot() {
 
             "lesson" -> Lesson(
                 name = selectedLesson,
-                listeningDone = listeningDoneForLesson(selectedLesson),
+                listeningDone =
+                    if (selectedLesson == "Lesson 9") {
+                        listeningDoneForLesson(
+                            selectedLesson,
+                            1
+                        ) &&
+                            listeningDoneForLesson(
+                                selectedLesson,
+                                2
+                            )
+                    } else {
+                        listeningDoneForLesson(
+                            selectedLesson
+                        )
+                    },
                 writtenDone = writtenDoneForLesson(selectedLesson),
                 spokenDone = spokenDoneForLesson(selectedLesson),
                 showChoices = showChoices,
@@ -281,9 +450,41 @@ fun AppRoot() {
 
             "book" -> Unit
 
-            "homework" -> {
-                val sentences = HomeworkData.sentencesForLesson(activeHomeworkLesson)
-                val audioResId = HomeworkData.audioResIdForLesson(context, activeHomeworkLesson)
+            "listeningHomeworkChoice" ->
+                ListeningHomeworkChoiceScreen(
+                    listening1Done =
+                        listeningDoneForLesson(
+                            "Lesson 9",
+                            1
+                        ),
+                    listening2Done =
+                        listeningDoneForLesson(
+                            "Lesson 9",
+                            2
+                        ),
+                    openListening1 = {
+                        openListeningHomeworkNumber(1)
+                    },
+                    openListening2 = {
+                        openListeningHomeworkNumber(2)
+                    },
+                    back = {
+                        screen = "lesson"
+                    }
+                )
+
+            "homework",
+            "homework9_1",
+            "homework9_2" -> {
+                val sentences = HomeworkData.sentencesForLesson(
+                    activeHomeworkLesson,
+                    currentListeningNumber()
+                )
+                val audioResId = HomeworkData.audioResIdForLesson(
+                    context,
+                    activeHomeworkLesson,
+                    currentListeningNumber()
+                )
                 Homework(
                     name = activeHomeworkLesson,
                     studentName = displayStudentName(studentName),
@@ -301,7 +502,12 @@ fun AppRoot() {
                     setMsg = { message = it; saveCurrentAttempt() },
                     setReport = { report = it },
                     onAttemptChanged = { saveCurrentAttempt() },
-                    done = { markListeningDone(activeHomeworkLesson) },
+                    done = {
+                        markListeningDone(
+                            activeHomeworkLesson,
+                            currentListeningNumber()
+                        )
+                    },
                     back = { screen = "lesson" }
                 )
             }
@@ -438,7 +644,7 @@ fun AppRoot() {
             )
         }
 
-        if (screen == "homework" || screen == "writtenHomework" || screen == "spokenHomework") {
+        if (screen == "homework" || screen.startsWith("homework9_") || screen == "writtenHomework" || screen == "spokenHomework") {
             ArtButton(
                 text = "Lesson",
                 onClick = { openBookFromHomework(screen) },

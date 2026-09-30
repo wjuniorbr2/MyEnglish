@@ -1,5 +1,7 @@
 package com.example.myenglish.data
 
+import com.example.myenglish.R
+
 object Lesson9BookData : BookLessonData {
     override val bookAudioResId = 0
     override val alphabetAudioResId = Lesson1BookData.ALPHABET_AUDIO_RES_ID
@@ -72,6 +74,234 @@ object Lesson9BookData : BookLessonData {
 
     override val alphabet = Lesson1BookData.alphabet
 }
+
+object Lesson9ListeningData {
+
+    val AUDIO_RES_ID = R.raw.lesson9_1
+
+    val sentences = arrayOf(
+
+        HomeworkSentence(
+            "Sentence 1",
+            "I didn't speak with her, she didn't wanna speak with me yesterday.",
+            7220,
+            13735
+        ),
+
+        HomeworkSentence(
+            "Sentence 2",
+            "Their friends really like small bikes.",
+            14510,
+            19860
+        ),
+
+        HomeworkSentence(
+            "Sentence 3",
+            "My idea sells more than hers.",
+            20770,
+            26010
+        ),
+
+        HomeworkSentence(
+            "Sentence 4",
+            "My neighbor needs to buy a new screen for his phone.",
+            26850,
+            32870
+        ),
+
+        HomeworkSentence(
+            "Sentence 5",
+            "What time did you sleep in your room?",
+            33680,
+            38415
+        ),
+
+        HomeworkSentence(
+            "Sentence 6",
+            "What story did you like more?",
+            39130,
+            44240
+        ),
+
+        HomeworkSentence(
+            "Sentence 7",
+            "Didn't he play football with his daughter last month?",
+            45070,
+            51455
+        ),
+
+        HomeworkSentence(
+            "Sentence 8",
+            "I need to go, so long my friend.",
+            52380,
+            57400
+        ),
+
+        HomeworkSentence(
+            "Sentence 9",
+            "I play many games but I don't play tennis.",
+            58230,
+            64040
+        ),
+
+        HomeworkSentence(
+            "Sentence 10",
+            "When does Jonathan play soccer at his house?",
+            65070,
+            71185
+        ),
+
+        HomeworkSentence(
+            "Sentence 11",
+            "I spoke with her and she prefers to go to that city.",
+            72560,
+            79000
+        ),
+
+        HomeworkSentence(
+            "Sentence 12",
+            "Did his son buy an account today?",
+            80070,
+            85290
+        ),
+
+        HomeworkSentence(
+            "Sentence 13",
+            "Did you understand the lessons yesterday?",
+            86170,
+            91770
+        ),
+
+        HomeworkSentence(
+            "Sentence 14",
+            "His dog ate the beans in the plate.",
+            92650,
+            98710
+        ),
+
+        HomeworkSentence(
+            "Sentence 15",
+            "We drank a cup of coffee when we studied French.",
+            99970,
+            105895
+        ),
+
+        HomeworkSentence(
+            "Sentence 16",
+            "He ate many apples in his house today.",
+            106690,
+            112405
+        ),
+
+        HomeworkSentence(
+            "Sentence 17",
+            "Did you open an account in the bank?",
+            113300,
+            118560
+        ),
+
+        HomeworkSentence(
+            "Sentence 18",
+            "I only play the guitar but she also plays the violin and the piano.",
+            119520,
+            126235
+        ),
+
+        HomeworkSentence(
+            "Sentence 19",
+            "She wants to drink a lot of beer at night.",
+            127010,
+            132885
+        ),
+
+        HomeworkSentence(
+            "Sentence 20",
+            "Her cheese is the good cheese in this city.",
+            133770,
+            138250
+        )
+    )
+}
+
+
+object Lesson9Listening2Data {
+
+    val AUDIO_RES_ID = R.raw.lesson9_2
+
+    val sentences = arrayOf(
+
+        HomeworkSentence(
+            "Sentence 1",
+            "He went to speak with his boss last week.",
+            5140,
+            9760
+        ),
+
+        HomeworkSentence(
+            "Sentence 2",
+            "His neighbor plays this game every month.",
+            10430,
+            15205
+        ),
+
+        HomeworkSentence(
+            "Sentence 3",
+            "She worked far from her house yesterday.",
+            15730,
+            20520
+        ),
+
+        HomeworkSentence(
+            "Sentence 4",
+            "I didn't open my account in this bank, I like that bank.",
+            21200,
+            26700
+        ),
+
+        HomeworkSentence(
+            "Sentence 5",
+            "She studies near the mall with her sister.",
+            27160,
+            32330
+        ),
+
+        HomeworkSentence(
+            "Sentence 6",
+            "His parents always eat in this restaurant, they like it.",
+            32980,
+            38900
+        ),
+
+        HomeworkSentence(
+            "Sentence 7",
+            "Wait a second, I didn't finish my class.",
+            39570,
+            44180
+        ),
+
+        HomeworkSentence(
+            "Sentence 8",
+            "She came to read your book.",
+            45120,
+            48750
+        ),
+
+        HomeworkSentence(
+            "Sentence 9",
+            "Speak with him, he understands this language.",
+            49750,
+            54485
+        ),
+
+        HomeworkSentence(
+            "Sentence 10",
+            "When did they start the guitar lessons?",
+            55420,
+            59380
+        )
+    )
+}
+
 
 object Lesson9SpokenData {
 
