@@ -280,3 +280,559 @@ private val lesson10WrittenPracticeSentences = arrayOf(
     "Merda! Ele não limpou a patente suja." to
         "Shit! He didn't clean the dirty toilet."
 )
+
+/*
+ * Additional PRACTICE-ONLY variants from Lesson 10.
+ *
+ * Only vocabulary / grammar already available by Lesson 10
+ * is used. Homework remains unchanged.
+ */
+object Lesson10PracticeExtraData {
+
+    val sentences = arrayOf(
+
+        // ========================================================
+        // 1. YOU + verbs
+        // ========================================================
+
+        SpokenHomeworkSentence(
+            "Você come.",
+            "You eat."
+        ),
+
+        SpokenHomeworkSentence(
+            "Você gosta.",
+            "You like."
+        ),
+
+        SpokenHomeworkSentence(
+            "Você estuda.",
+            "You study."
+        ),
+
+        SpokenHomeworkSentence(
+            "Você fala.",
+            "You speak."
+        ),
+
+        SpokenHomeworkSentence(
+            "Você quer.",
+            "You want."
+        ),
+
+        SpokenHomeworkSentence(
+            "Você trabalha.",
+            "You work."
+        ),
+
+        SpokenHomeworkSentence(
+            "Você tem.",
+            "You have."
+        ),
+
+        SpokenHomeworkSentence(
+            "Você vai.",
+            "You go."
+        ),
+
+        SpokenHomeworkSentence(
+            "Você vem.",
+            "You come."
+        ),
+
+        SpokenHomeworkSentence(
+            "Você escreve.",
+            "You write."
+        ),
+
+        SpokenHomeworkSentence(
+            "Você lê.",
+            "You read."
+        ),
+
+        SpokenHomeworkSentence(
+            "Você termina.",
+            "You finish."
+        ),
+
+        SpokenHomeworkSentence(
+            "Você abre.",
+            "You open."
+        ),
+
+        SpokenHomeworkSentence(
+            "Você faz xixi.",
+            "You pee."
+        ),
+
+        SpokenHomeworkSentence(
+            "Você faz cocô.",
+            "You poop."
+        ),
+
+
+        // ========================================================
+        // 2. HE + verbs
+        // ========================================================
+
+        SpokenHomeworkSentence(
+            "Ele come.",
+            "He eats."
+        ),
+
+        SpokenHomeworkSentence(
+            "Ele gosta.",
+            "He likes."
+        ),
+
+        SpokenHomeworkSentence(
+            "Ele estuda.",
+            "He studies."
+        ),
+
+        SpokenHomeworkSentence(
+            "Ele fala.",
+            "He speaks."
+        ),
+
+        SpokenHomeworkSentence(
+            "Ele quer.",
+            "He wants."
+        ),
+
+        SpokenHomeworkSentence(
+            "Ele trabalha.",
+            "He works."
+        ),
+
+        SpokenHomeworkSentence(
+            "Ele tem.",
+            "He has."
+        ),
+
+        SpokenHomeworkSentence(
+            "Ele vai.",
+            "He goes."
+        ),
+
+        SpokenHomeworkSentence(
+            "Ele vem.",
+            "He comes."
+        ),
+
+        SpokenHomeworkSentence(
+            "Ele escreve.",
+            "He writes."
+        ),
+
+        SpokenHomeworkSentence(
+            "Ele lê.",
+            "He reads."
+        ),
+
+        SpokenHomeworkSentence(
+            "Ele começa.",
+            "He starts."
+        ),
+
+        SpokenHomeworkSentence(
+            "Ele termina.",
+            "He finishes."
+        ),
+
+        SpokenHomeworkSentence(
+            "Ele abre.",
+            "He opens."
+        ),
+
+        SpokenHomeworkSentence(
+            "Ele faz xixi.",
+            "He pees."
+        ),
+
+        SpokenHomeworkSentence(
+            "Ele faz cocô.",
+            "He poops."
+        ),
+
+
+        // ========================================================
+        // 3. Past forms
+        // ========================================================
+
+        SpokenHomeworkSentence(
+            "Eu comi.",
+            "I ate."
+        ),
+
+        SpokenHomeworkSentence(
+            "Eu gostei.",
+            "I liked."
+        ),
+
+        SpokenHomeworkSentence(
+            "Eu estudei.",
+            "I studied."
+        ),
+
+        SpokenHomeworkSentence(
+            "Eu falei.",
+            "I spoke."
+        ),
+
+        SpokenHomeworkSentence(
+            "Eu quis.",
+            "I wanted."
+        ),
+
+        SpokenHomeworkSentence(
+            "Eu trabalhei.",
+            "I worked."
+        ),
+
+        SpokenHomeworkSentence(
+            "Eu tinha.",
+            "I had."
+        ),
+
+        SpokenHomeworkSentence(
+            "Eu fui.",
+            "I went."
+        ),
+
+        SpokenHomeworkSentence(
+            "Eu vim.",
+            "I came."
+        ),
+
+        SpokenHomeworkSentence(
+            "Eu escrevi.",
+            "I wrote."
+        ),
+
+        SpokenHomeworkSentence(
+            "Eu li.",
+            "I read."
+        ),
+
+        SpokenHomeworkSentence(
+            "Eu comecei.",
+            "I started."
+        ),
+
+        SpokenHomeworkSentence(
+            "Eu terminei.",
+            "I finished."
+        ),
+
+        SpokenHomeworkSentence(
+            "Eu fiz xixi.",
+            "I peed."
+        ),
+
+        SpokenHomeworkSentence(
+            "Eu fiz cocô.",
+            "I pooped."
+        ),
+
+
+        // ========================================================
+        // 4. Days of the week
+        // ========================================================
+
+        SpokenHomeworkSentence(
+            "Eu trabalho na terça.",
+            "I work on Tuesday."
+        ),
+
+        SpokenHomeworkSentence(
+            "Eu trabalho na quinta.",
+            "I work on Thursday."
+        ),
+
+        SpokenHomeworkSentence(
+            "Eu trabalho na sexta.",
+            "I work on Friday."
+        ),
+
+        SpokenHomeworkSentence(
+            "Eu trabalho no sábado.",
+            "I work on Saturday."
+        ),
+
+        SpokenHomeworkSentence(
+            "Eu trabalho no domingo.",
+            "I work on Sunday."
+        ),
+
+
+        // ========================================================
+        // 5. Bathroom / restroom / toilet
+        // ========================================================
+
+        SpokenHomeworkSentence(
+            "Eu preciso ir ao banheiro sem chuveiro agora.",
+            "I need to go to the restroom now."
+        ),
+
+        SpokenHomeworkSentence(
+            "Eu preciso ir à patente agora.",
+            "I need to go to the toilet now."
+        ),
+
+
+        // ========================================================
+        // 6. buy / need / sell
+        // ========================================================
+
+        SpokenHomeworkSentence(
+            "Ele vende carros limpos.",
+            "He sells clean cars."
+        ),
+
+        SpokenHomeworkSentence(
+            "Eles compram carros limpos.",
+            "They buy clean cars."
+        ),
+
+
+        // ========================================================
+        // 7. bathroom questions
+        // ========================================================
+
+        SpokenHomeworkSentence(
+            "Você queria ir ao banheiro?",
+            "Did you want to go to the bathroom?"
+        ),
+
+        SpokenHomeworkSentence(
+            "Você precisava ir ao banheiro?",
+            "Did you need to go to the bathroom?"
+        ),
+
+        SpokenHomeworkSentence(
+            "Você foi à loja?",
+            "Did you go to the store?"
+        ),
+
+
+        // ========================================================
+        // 8. wash
+        // ========================================================
+
+        SpokenHomeworkSentence(
+            "Você lavou a comida na pia?",
+            "Did you wash the food in the sink?"
+        ),
+
+
+        // ========================================================
+        // 9. money / cash / dollars
+        // ========================================================
+
+        SpokenHomeworkSentence(
+            "Quantos dólares você tinha?",
+            "How many dollars did you have?"
+        ),
+
+
+        // ========================================================
+        // 10. wash objects
+        // ========================================================
+
+        SpokenHomeworkSentence(
+            "Você lavou o banheiro no sábado?",
+            "Did you wash the bathroom on Saturday?"
+        ),
+
+        SpokenHomeworkSentence(
+            "Você lavou a bicicleta no sábado?",
+            "Did you wash the bicycle on Saturday?"
+        ),
+
+
+        // ========================================================
+        // 11. child
+        // ========================================================
+
+        SpokenHomeworkSentence(
+            "Seu filho fez xixi no banheiro sem chuveiro?",
+            "Did your son pee in the restroom?"
+        ),
+
+
+        // ========================================================
+        // 12. pee / poop + subjects
+        // ========================================================
+
+        SpokenHomeworkSentence(
+            "Você faz xixi todos os dias?",
+            "Do you pee every day?"
+        ),
+
+        SpokenHomeworkSentence(
+            "Ele faz cocô todos os dias?",
+            "Does he poop every day?"
+        ),
+
+        SpokenHomeworkSentence(
+            "Ela faz xixi todos os dias?",
+            "Does she pee every day?"
+        ),
+
+
+        // ========================================================
+        // 13. toilet adjectives
+        // ========================================================
+
+        SpokenHomeworkSentence(
+            "Meu amigo precisa comprar uma patente boa.",
+            "My friend needs to buy a good toilet."
+        ),
+
+        SpokenHomeworkSentence(
+            "Meu amigo precisa comprar uma patente bonita.",
+            "My friend needs to buy a beautiful toilet."
+        ),
+
+
+        // ========================================================
+        // 14. roommate
+        // ========================================================
+
+        SpokenHomeworkSentence(
+            "Meu colega de quarto só faz xixi em banheiro limpo.",
+            "My roommate only pees in a clean bathroom."
+        ),
+
+        SpokenHomeworkSentence(
+            "Meu colega de quarto só faz cocô em patente limpa.",
+            "My roommate only poops in a clean toilet."
+        ),
+
+
+        // ========================================================
+        // 15. husband / wife / tense
+        // ========================================================
+
+        SpokenHomeworkSentence(
+            "Eu falei com a esposa dele na terça.",
+            "I spoke with his wife on Tuesday."
+        ),
+
+        SpokenHomeworkSentence(
+            "Eu queria falar com o marido dela na terça.",
+            "I wanted to speak with her husband on Tuesday."
+        ),
+
+        SpokenHomeworkSentence(
+            "Eu quero falar com o marido dela na terça.",
+            "I want to speak with her husband on Tuesday."
+        ),
+
+
+        // ========================================================
+        // 16. demonstratives
+        // ========================================================
+
+        SpokenHomeworkSentence(
+            "Aqueles dólares compram aquela casa.",
+            "Those dollars buy that house."
+        ),
+
+        SpokenHomeworkSentence(
+            "Este dinheiro compra aquela casa.",
+            "This money buys that house."
+        ),
+
+
+        // ========================================================
+        // 17. possessives
+        // ========================================================
+
+        SpokenHomeworkSentence(
+            "Lave o carro grande dela, por favor.",
+            "Wash her large car, please."
+        ),
+
+        SpokenHomeworkSentence(
+            "Lave o carro grande deles, por favor.",
+            "Wash their large car, please."
+        ),
+
+        SpokenHomeworkSentence(
+            "Lave nosso carro grande, por favor.",
+            "Wash our large car, please."
+        ),
+
+
+        // ========================================================
+        // 18. negative / question
+        // ========================================================
+
+        SpokenHomeworkSentence(
+            "Nós não compramos aquele carrinho.",
+            "We didn't buy that little car."
+        ),
+
+        SpokenHomeworkSentence(
+            "Vocês compraram aquele carrinho?",
+            "Did you buy that little car?"
+        ),
+
+
+        // ========================================================
+        // 19. room
+        // ========================================================
+
+        SpokenHomeworkSentence(
+            "Nós dormimos no quarto.",
+            "We sleep in the room."
+        ),
+
+
+        // ========================================================
+        // 20. towel adjectives
+        // ========================================================
+
+        SpokenHomeworkSentence(
+            "Precisamos de toalhas molhadas.",
+            "We need wet towels."
+        ),
+
+        SpokenHomeworkSentence(
+            "Precisamos de toalhas limpas.",
+            "We need clean towels."
+        ),
+
+        SpokenHomeworkSentence(
+            "Precisamos de toalhas sujas.",
+            "We need dirty towels."
+        ),
+
+
+        // ========================================================
+        // 21. bathroom / restroom / room
+        // ========================================================
+
+        SpokenHomeworkSentence(
+            "O chefe não quer banheiros sujos na loja.",
+            "The boss doesn't want dirty bathrooms in the store."
+        ),
+
+        SpokenHomeworkSentence(
+            "O chefe não quer salas sujas na loja.",
+            "The boss doesn't want dirty rooms in the store."
+        ),
+
+
+        // ========================================================
+        // 23. toilet
+        // ========================================================
+
+        SpokenHomeworkSentence(
+            "Merda! Ele não limpou a patente suja.",
+            "Shit! He didn't clean the dirty toilet."
+        )
+    )
+}

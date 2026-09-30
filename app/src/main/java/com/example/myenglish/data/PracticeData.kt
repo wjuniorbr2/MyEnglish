@@ -25,7 +25,11 @@ object PracticeData {
                 Lesson9WrittenData.sentences,
                 Lesson9PracticeExtraData.sentences
             )
-            "Lesson 10" -> mergePractice(Lesson10SpokenData.sentences, Lesson10WrittenData.sentences)
+            "Lesson 10" -> mergePractice(
+                Lesson10SpokenData.sentences,
+                Lesson10WrittenData.sentences,
+                Lesson10PracticeExtraData.sentences
+            )
             else -> emptyArray()
         }
     }
@@ -74,8 +78,10 @@ object PracticeData {
                 Lesson9PracticeExtraData.sentences
             )
 
-            "Lesson 10" -> mergeWrittenPractice(
-                Lesson10SpokenData.sentences to Lesson10WrittenData.sentences
+            "Lesson 10" -> mergeWrittenPracticeWithExtras(
+                Lesson10SpokenData.sentences,
+                Lesson10WrittenData.sentences,
+                Lesson10PracticeExtraData.sentences
             )
 
             else -> emptyArray()
