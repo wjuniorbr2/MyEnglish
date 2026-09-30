@@ -60,7 +60,11 @@ fun Lesson(
             name == "Lesson 3" ||
             name == "Lesson 4" ||
             name == "Lesson 5" ||
-            name == "Lesson 6"
+            name == "Lesson 6" ||
+            name == "Lesson 7" ||
+            name == "Lesson 8" ||
+            name == "Lesson 9" ||
+            name == "Lesson 10"
 
     Column(
         Modifier

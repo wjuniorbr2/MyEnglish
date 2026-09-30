@@ -9,6 +9,7 @@ fun cleanAnswer(text: String): String {
         .replace("thanks", "thank you")
         .replace("don't", "do not")
         .replace("doesn't", "does not")
+        .replace("didn't", "did not")
         .replace("i'm", "i am")
         .replace("you're", "you are")
         .replace("it's", "it is")

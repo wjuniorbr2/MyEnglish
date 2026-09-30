@@ -125,7 +125,7 @@ private val lesson6SpokenSentences = arrayOf(
         SpokenHomeworkSentence("Ele prefere este prato.", "He prefers this plate."),
         SpokenHomeworkSentence("Ela aprende ciência este ano.", "She learns science this year."),
         SpokenHomeworkSentence("Você precisa entender o arquivo agora?", "Do you need to understand the file now?"),
-        SpokenHomeworkSentence("Eu prefiro chá a café.", "I prefer tea to coffee.")
+        SpokenHomeworkSentence("Eu prefiro chá a café.", "I prefer tea than coffee.")
 )
 
 private val lesson6WrittenSentences = arrayOf(
@@ -133,7 +133,7 @@ private val lesson6WrittenSentences = arrayOf(
         WrittenHomeworkSentence("Você precisa aprender matemática.", "You need to learn math."),
         WrittenHomeworkSentence("Nós entendemos você.", "We understand you."),
         WrittenHomeworkSentence("Eles preferem arroz.", "They prefer rice."),
-        WrittenHomeworkSentence("Ela prefere feijão a arroz.", "She prefers beans to rice."),
+        WrittenHomeworkSentence("Ela prefere feijão a arroz.", "She prefers beans than rice."),
         WrittenHomeworkSentence("Ele aprende inglês hoje.", "He learns English today."),
         WrittenHomeworkSentence("Quantas bolas você quer?", "How many balls do you want?"),
         WrittenHomeworkSentence("Quantos pratos ela tem?", "How many plates does she have?"),

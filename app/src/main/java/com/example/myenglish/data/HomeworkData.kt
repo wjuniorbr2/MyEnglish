@@ -4,7 +4,10 @@ import android.content.Context
 
 object HomeworkData {
 
-    fun sentencesForLesson(lessonName: String): Array<HomeworkSentence> {
+    fun sentencesForLesson(
+        lessonName: String
+    ): Array<HomeworkSentence> {
+
         val sentences = when (lessonName) {
             "Lesson 1" -> Lesson1ListeningData.sentences
             "Lesson 2" -> Lesson2ListeningData.sentences
@@ -16,28 +19,41 @@ object HomeworkData {
         }
 
         return if (lessonNumber(lessonName) < 11) {
+
             sentences
-                .filterNot { containsEarlyVerbToBe(it.correctText) }
+                .filterNot {
+                    containsEarlyVerbToBe(it.correctText)
+                }
                 .mapIndexed { index, sentence ->
+
                     sentence.copy(
-                        label = if (lessonName == "Lesson 5") {
-                            sentence.label
-                        } else {
-                            "Sentence ${index + 1}"
-                        },
-                        correctText = correctedListeningText(
-                            lessonName = lessonName,
-                            text = sentence.correctText
-                        )
+                        label =
+                            if (lessonName == "Lesson 5") {
+                                sentence.label
+                            } else {
+                                "Sentence ${index + 1}"
+                            },
+
+                        correctText =
+                            correctedListeningText(
+                                lessonName = lessonName,
+                                text = sentence.correctText
+                            )
                     )
                 }
                 .toTypedArray()
+
         } else {
             sentences
         }
     }
 
-    fun audioResIdForLesson(context: Context, lessonName: String): Int {
+
+    fun audioResIdForLesson(
+        context: Context,
+        lessonName: String
+    ): Int {
+
         return when (lessonName) {
             "Lesson 1" -> Lesson1ListeningData.AUDIO_RES_ID
             "Lesson 2" -> Lesson2ListeningData.AUDIO_RES_ID
@@ -49,7 +65,11 @@ object HomeworkData {
         }
     }
 
-    fun spokenSentencesForLesson(lessonName: String): Array<SpokenHomeworkSentence> {
+
+    fun spokenSentencesForLesson(
+        lessonName: String
+    ): Array<SpokenHomeworkSentence> {
+
         val sentences = when (lessonName) {
             "Lesson 1" -> Lesson1SpokenData.sentences
             "Lesson 2" -> Lesson2SpokenData.sentences
@@ -57,17 +77,29 @@ object HomeworkData {
             "Lesson 4" -> Lesson4SpokenData.sentences
             "Lesson 5" -> Lesson5SpokenData.sentences
             "Lesson 6" -> Lesson6SpokenData.sentences
+            "Lesson 7" -> Lesson7SpokenData.sentences
+            "Lesson 8" -> Lesson8SpokenData.sentences
+            "Lesson 9" -> Lesson9SpokenData.sentences
+            "Lesson 10" -> Lesson10SpokenData.sentences
             else -> emptyArray()
         }
 
         return if (lessonNumber(lessonName) < 11) {
-            sentences.filterNot { containsEarlyVerbToBe(it.english) }.toTypedArray()
+            sentences
+                .filterNot {
+                    containsEarlyVerbToBe(it.english)
+                }
+                .toTypedArray()
         } else {
             sentences
         }
     }
 
-    fun writtenSentencesForLesson(lessonName: String): Array<WrittenHomeworkSentence> {
+
+    fun writtenSentencesForLesson(
+        lessonName: String
+    ): Array<WrittenHomeworkSentence> {
+
         val sentences = when (lessonName) {
             "Lesson 1" -> Lesson1WrittenData.sentences
             "Lesson 2" -> Lesson2WrittenData.sentences
@@ -75,17 +107,29 @@ object HomeworkData {
             "Lesson 4" -> Lesson4WrittenData.sentences
             "Lesson 5" -> Lesson5WrittenData.sentences
             "Lesson 6" -> Lesson6WrittenData.sentences
+            "Lesson 7" -> Lesson7WrittenData.sentences
+            "Lesson 8" -> Lesson8WrittenData.sentences
+            "Lesson 9" -> Lesson9WrittenData.sentences
+            "Lesson 10" -> Lesson10WrittenData.sentences
             else -> emptyArray()
         }
 
         return if (lessonNumber(lessonName) < 11) {
-            sentences.filterNot { containsEarlyVerbToBe(it.english) }.toTypedArray()
+            sentences
+                .filterNot {
+                    containsEarlyVerbToBe(it.english)
+                }
+                .toTypedArray()
         } else {
             sentences
         }
     }
 
-    fun hasListeningHomework(lessonName: String): Boolean {
+
+    fun hasListeningHomework(
+        lessonName: String
+    ): Boolean {
+
         return lessonName == "Lesson 1" ||
                 lessonName == "Lesson 2" ||
                 lessonName == "Lesson 3" ||
@@ -94,35 +138,70 @@ object HomeworkData {
                 lessonName == "Lesson 6"
     }
 
-    fun hasSpokenHomework(lessonName: String): Boolean {
+
+    fun hasSpokenHomework(
+        lessonName: String
+    ): Boolean {
+
         return lessonName == "Lesson 1" ||
                 lessonName == "Lesson 2" ||
                 lessonName == "Lesson 3" ||
                 lessonName == "Lesson 4" ||
                 lessonName == "Lesson 5" ||
-                lessonName == "Lesson 6"
+                lessonName == "Lesson 6" ||
+                lessonName == "Lesson 7" ||
+                lessonName == "Lesson 8" ||
+                lessonName == "Lesson 9" ||
+                lessonName == "Lesson 10"
     }
 
-    fun hasWrittenHomework(lessonName: String): Boolean {
+
+    fun hasWrittenHomework(
+        lessonName: String
+    ): Boolean {
+
         return lessonName == "Lesson 1" ||
                 lessonName == "Lesson 2" ||
                 lessonName == "Lesson 3" ||
                 lessonName == "Lesson 4" ||
                 lessonName == "Lesson 5" ||
-                lessonName == "Lesson 6"
+                lessonName == "Lesson 6" ||
+                lessonName == "Lesson 7" ||
+                lessonName == "Lesson 8" ||
+                lessonName == "Lesson 9" ||
+                lessonName == "Lesson 10"
     }
 
-    private fun correctedListeningText(lessonName: String, text: String): String {
-        if (lessonName != "Lesson 5") return text
+
+    private fun correctedListeningText(
+        lessonName: String,
+        text: String
+    ): String {
+
+        if (lessonName != "Lesson 5") {
+            return text
+        }
 
         return when (text) {
-            "Excuse me, I have to come." -> "Excuse me, I have to go now."
-            "What month do we have to study?" -> "What month do we have to start?"
-            else -> text
+            "Excuse me, I have to come." ->
+                "Excuse me, I have to go now."
+
+            "What month do we have to study?" ->
+                "What month do we have to start?"
+
+            else ->
+                text
         }
     }
 
-    private fun lessonNumber(lessonName: String): Int {
-        return lessonName.removePrefix("Lesson ").toIntOrNull() ?: Int.MAX_VALUE
+
+    private fun lessonNumber(
+        lessonName: String
+    ): Int {
+
+        return lessonName
+            .removePrefix("Lesson ")
+            .toIntOrNull()
+            ?: Int.MAX_VALUE
     }
 }

@@ -55,6 +55,10 @@ import com.example.myenglish.data.Lesson3BookData
 import com.example.myenglish.data.Lesson4BookData
 import com.example.myenglish.data.Lesson5BookData
 import com.example.myenglish.data.Lesson6BookData
+import com.example.myenglish.data.Lesson7BookData
+import com.example.myenglish.data.Lesson8BookData
+import com.example.myenglish.data.Lesson9BookData
+import com.example.myenglish.data.Lesson10BookData
 import java.util.Locale
 
 private val frameOuterColor = Color(0xFF0D3D7A)
@@ -72,6 +76,10 @@ fun BookScreen(
         "Lesson 4" -> Lesson4BookData
         "Lesson 5" -> Lesson5BookData
         "Lesson 6" -> Lesson6BookData
+        "Lesson 7" -> Lesson7BookData
+        "Lesson 8" -> Lesson8BookData
+        "Lesson 9" -> Lesson9BookData
+        "Lesson 10" -> Lesson10BookData
         else -> Lesson1BookData
     }
 
