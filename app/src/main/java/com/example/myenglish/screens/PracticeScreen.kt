@@ -329,7 +329,13 @@ fun PracticeScreen(
                 attempts = attempts,
                 hintState = hintState,
                 isListening = activeListening,
-                speak = { startSpeaking() },
+                speak = {
+                    if (activeListening) {
+                        speechRecognizer.finish()
+                    } else {
+                        startSpeaking()
+                    }
+                },
                 playAnswer = { playAnswer() },
                 openHints = { if (hintState.isBlank()) hintState = "open:" },
                 chooseHintWord = { index -> hintState = addHintIndex(hintState, index) }
@@ -394,7 +400,7 @@ private fun PracticeCard(
 
             Row(verticalAlignment = Alignment.CenterVertically) {
                 ArtButton(
-                    text = if (isListening) "Listening..." else "🎙 Speak",
+                    text = if (isListening) "✓ I'm finished" else "🎙 Speak",
                     onClick = speak,
                     modifier = Modifier.weight(1f),
                     backgroundResId = if (isListening) R.drawable.redbutton else R.drawable.bluebutton,
@@ -427,7 +433,36 @@ private fun PracticeCard(
             Spacer(Modifier.height(8.dp))
             Text("Android heard:", fontWeight = FontWeight.Bold, color = Color(0xFF555555))
             if (answer.isNotBlank()) {
-                Text(coloredPracticeAnswer(answer, sentence.english), fontSize = 17.sp, fontWeight = FontWeight.Bold)
+                Text(
+                    text =
+                        if (
+                            isCorrectAnswer(
+                                answer,
+                                sentence.english
+                            )
+                        ) {
+                            buildAnnotatedString {
+                                val start = length
+
+                                append(answer)
+
+                                addStyle(
+                                    SpanStyle(
+                                        color = practiceGreen
+                                    ),
+                                    start,
+                                    length
+                                )
+                            }
+                        } else {
+                            coloredPracticeAnswer(
+                                answer,
+                                sentence.english
+                            )
+                        },
+                    fontSize = 17.sp,
+                    fontWeight = FontWeight.Bold
+                )
             }
             Text("Tries: $attempts")
 

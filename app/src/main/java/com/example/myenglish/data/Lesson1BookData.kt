@@ -8,7 +8,8 @@ data class BookAudioItem(
     val audioResId: Int,
     val startMs: Int,
     val endMs: Int,
-    val useExactTiming: Boolean = false
+    val useExactTiming: Boolean = false,
+    val ttsText: String? = null
 )
 
 interface BookLessonData {

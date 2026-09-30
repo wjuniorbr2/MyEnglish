@@ -306,28 +306,72 @@ fun AppRoot() {
                 )
             }
 
-            "writtenHomework" -> WrittenHomework(
-                name = activeHomeworkLesson,
-                studentName = displayStudentName(studentName),
-                sentences = HomeworkData.writtenSentencesForLesson(activeHomeworkLesson),
-                done = { markWrittenDone(activeHomeworkLesson) },
-                back = { screen = "lesson" }
-            )
+            "writtenHomework" ->
+                androidx.compose.runtime.key(
+                    activeHomeworkLesson,
+                    "writtenHomeworkState"
+                ) {
+                    WrittenHomework(
+                        name = activeHomeworkLesson,
+                        studentName =
+                            displayStudentName(studentName),
+                        sentences =
+                            HomeworkData.writtenSentencesForLesson(
+                                activeHomeworkLesson
+                            ),
+                        done = {
+                            markWrittenDone(
+                                activeHomeworkLesson
+                            )
+                        },
+                        back = {
+                            screen = "lesson"
+                        }
+                    )
+                }
 
-            "spokenHomework" -> SpokenHomework(
-                name = activeHomeworkLesson,
-                studentName = displayStudentName(studentName),
-                sentences = HomeworkData.spokenSentencesForLesson(activeHomeworkLesson),
-                done = { markSpokenDone(activeHomeworkLesson) },
-                back = { screen = "lesson" }
-            )
+            "spokenHomework" ->
+                androidx.compose.runtime.key(
+                    activeHomeworkLesson,
+                    "spokenHomeworkState"
+                ) {
+                    SpokenHomework(
+                        name = activeHomeworkLesson,
+                        studentName =
+                            displayStudentName(studentName),
+                        sentences =
+                            HomeworkData.spokenSentencesForLesson(
+                                activeHomeworkLesson
+                            ),
+                        done = {
+                            markSpokenDone(
+                                activeHomeworkLesson
+                            )
+                        },
+                        back = {
+                            screen = "lesson"
+                        }
+                    )
+                }
 
-            "practice" -> PracticeScreen(
-                name = activeHomeworkLesson,
-                studentName = displayStudentName(studentName),
-                sentences = PracticeData.sentencesForLesson(activeHomeworkLesson),
-                back = { screen = "practiceMenu" }
-            )
+            "practice" ->
+                androidx.compose.runtime.key(
+                    activeHomeworkLesson,
+                    "spokenPractice"
+                ) {
+                    PracticeScreen(
+                        name = activeHomeworkLesson,
+                        studentName =
+                            displayStudentName(studentName),
+                        sentences =
+                            PracticeData.sentencesForLesson(
+                                activeHomeworkLesson
+                            ),
+                        back = {
+                            screen = "practiceMenu"
+                        }
+                    )
+                }
 
             "practiceMenu" -> PracticeMenu(
                 name = activeHomeworkLesson,
@@ -337,19 +381,43 @@ fun AppRoot() {
                 back = { screen = "lesson" }
             )
 
-            "writtenPractice" -> WrittenPracticeScreen(
-                name = activeHomeworkLesson,
-                studentName = displayStudentName(studentName),
-                sentences = PracticeData.writtenSentencesForLesson(activeHomeworkLesson),
-                back = { screen = "practiceMenu" }
-            )
+            "writtenPractice" ->
+                androidx.compose.runtime.key(
+                    activeHomeworkLesson,
+                    "writtenPracticeState"
+                ) {
+                    WrittenPracticeScreen(
+                        name = activeHomeworkLesson,
+                        studentName =
+                            displayStudentName(studentName),
+                        sentences =
+                            PracticeData.writtenSentencesForLesson(
+                                activeHomeworkLesson
+                            ),
+                        back = {
+                            screen = "practiceMenu"
+                        }
+                    )
+                }
 
-            "listeningPractice" -> ListeningPracticeScreen(
-                name = activeHomeworkLesson,
-                studentName = displayStudentName(studentName),
-                sentences = PracticeData.listeningSentencesForLesson(activeHomeworkLesson),
-                back = { screen = "practiceMenu" }
-            )
+            "listeningPractice" ->
+                androidx.compose.runtime.key(
+                    activeHomeworkLesson,
+                    "listeningPracticeState"
+                ) {
+                    ListeningPracticeScreen(
+                        name = activeHomeworkLesson,
+                        studentName =
+                            displayStudentName(studentName),
+                        sentences =
+                            PracticeData.listeningSentencesForLesson(
+                                activeHomeworkLesson
+                            ),
+                        back = {
+                            screen = "practiceMenu"
+                        }
+                    )
+                }
         }
 
         if (screen == "book") {

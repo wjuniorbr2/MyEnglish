@@ -1,10 +1,12 @@
 package com.example.myenglish.utils
 
+import java.util.Locale
+
 fun cleanAnswer(text: String): String {
     return text
-        .lowercase()
-        .replace("’", "'")
-        .replace("‘", "'")
+        .lowercase(Locale.ROOT)
+        .replace('\u2019', '\'')
+        .replace('\u2018', '\'')
         .replace("wanna", "want to")
         .replace("thanks", "thank you")
         .replace("don't", "do not")
@@ -19,6 +21,39 @@ fun cleanAnswer(text: String): String {
         .trim()
 }
 
-fun isCorrectAnswer(userAnswer: String, correctAnswer: String): Boolean {
-    return cleanAnswer(userAnswer) == cleanAnswer(correctAnswer)
+private fun normalizeLearnedAlternatives(text: String): String {
+    return cleanAnswer(text)
+
+        // Lesson 7 family vocabulary
+        .replace(Regex("\\bdad\\b"), "father")
+        .replace(Regex("\\bmom\\b"), "mother")
+        .replace(Regex("\\bbro\\b"), "brother")
+        .replace(Regex("\\bsis\\b"), "sister")
+
+        // Vocabulary alternatives explicitly taught
+        .replace(Regex("\\bsoft drink\\b"), "soda")
+        .replace(Regex("\\bpop\\b"), "soda")
+        .replace(Regex("\\bfootball\\b"), "soccer")
+        .replace(Regex("\\bbike\\b"), "bicycle")
+
+        // Natural location alternatives accepted for these learned contexts
+        .replace(Regex("\\bat the restaurant\\b"), "in the restaurant")
+        .replace(Regex("\\bat this restaurant\\b"), "in this restaurant")
+        .replace(Regex("\\bat that restaurant\\b"), "in that restaurant")
+        .replace(Regex("\\bat a restaurant\\b"), "in a restaurant")
+
+        .replace(Regex("\\bat this school\\b"), "in this school")
+        .replace(Regex("\\bat that school\\b"), "in that school")
+        .replace(Regex("\\bat the school\\b"), "in the school")
+
+        .replace(Regex("\\s+"), " ")
+        .trim()
+}
+
+fun isCorrectAnswer(
+    userAnswer: String,
+    correctAnswer: String
+): Boolean {
+    return normalizeLearnedAlternatives(userAnswer) ==
+        normalizeLearnedAlternatives(correctAnswer)
 }

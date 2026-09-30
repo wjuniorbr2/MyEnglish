@@ -26,7 +26,7 @@ object Lesson9BookData : BookLessonData {
         BookAudioItem("to write - wrote - written", "escrever", 0, 0, 0, true),
         BookAudioItem("to have - had - had", "ter", 0, 0, 0, true),
         BookAudioItem("to come - came - come", "vir", 0, 0, 0, true),
-        BookAudioItem("to read - read - read", "ler", 0, 0, 0, true)
+        BookAudioItem("to read - read - read", "ler", 0, 0, 0, true, "to read, red, red")
     )
 
     override val vocabulary = arrayOf(

@@ -420,7 +420,13 @@ fun SpokenHomework(
                 submitted = submitted,
                 isListening = listeningIndex == index,
                 speechBusy = listeningIndex != -1,
-                speak = { startSpeaking(index) },
+                speak = {
+                    if (listeningIndex == index) {
+                        speechRecognizer.finish()
+                    } else {
+                        startSpeaking(index)
+                    }
+                },
                 openHints = {
                     if (!submitted && attempts[index] >= 5 && hintStates[index].isBlank()) {
                         hintStates[index] = "open:"
@@ -520,7 +526,7 @@ private fun SpokenSentenceCard(
             Spacer(Modifier.height(8.dp))
 
             ArtButton(
-                text = if (isListening) "Listening..." else "🎙 Speak",
+                text = if (isListening) "✓ I'm finished" else "🎙 Speak",
                 onClick = speak,
                 modifier = Modifier.fillMaxWidth(0.55f),
                 backgroundResId = if (isListening) R.drawable.redbutton else R.drawable.bluebutton,
@@ -538,7 +544,36 @@ private fun SpokenSentenceCard(
                 modifier = Modifier.fillMaxWidth().background(Color(0xFFF4F4F4), MaterialTheme.shapes.small).padding(10.dp)
             ) {
                 if (answer.isNotBlank()) {
-                    Text(text = coloredAnswer(answer, sentence.english), fontSize = 17.sp, fontWeight = FontWeight.Bold)
+                    Text(
+                        text =
+                            if (
+                                isCorrectAnswer(
+                                    answer,
+                                    sentence.english
+                                )
+                            ) {
+                                buildAnnotatedString {
+                                    val start = length
+
+                                    append(answer)
+
+                                    addStyle(
+                                        SpanStyle(
+                                            color = successGreen
+                                        ),
+                                        start,
+                                        length
+                                    )
+                                }
+                            } else {
+                                coloredAnswer(
+                                    answer,
+                                    sentence.english
+                                )
+                            },
+                        fontSize = 17.sp,
+                        fontWeight = FontWeight.Bold
+                    )
                 }
             }
 

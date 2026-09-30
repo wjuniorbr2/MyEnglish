@@ -84,7 +84,17 @@ fun BookScreen(
     }
 
     val lessonNumber = lessonName.removePrefix("Lesson ").toIntOrNull()
-    val useNumberSection = lessonNumber != null && lessonNumber in 5..8
+    val useBasicNumberSection =
+        lessonNumber != null &&
+        lessonNumber in 5..8
+
+    val useAdvancedNumberSection =
+        lessonNumber != null &&
+        lessonNumber in 9..10
+
+    val useNumberSection =
+        useBasicNumberSection ||
+        useAdvancedNumberSection
     val numberItems = remember {
         arrayOf(
             BookAudioItem("1", "One", 0, 0, 0, true),
@@ -109,12 +119,93 @@ fun BookScreen(
             BookAudioItem("20", "Twenty", 0, 0, 0, true)
         )
     }
+    val advancedNumberItems = remember {
+        arrayOf(
+            BookAudioItem("20", "Twenty", 0, 0, 0, true),
+            BookAudioItem("30", "Thirty", 0, 0, 0, true),
+            BookAudioItem("40", "Forty", 0, 0, 0, true),
+            BookAudioItem("50", "Fifty", 0, 0, 0, true),
+            BookAudioItem("60", "Sixty", 0, 0, 0, true),
+            BookAudioItem("70", "Seventy", 0, 0, 0, true),
+            BookAudioItem("80", "Eighty", 0, 0, 0, true),
+            BookAudioItem("90", "Ninety", 0, 0, 0, true),
+
+            BookAudioItem(
+                "100",
+                "One hundred",
+                0, 0, 0, true
+            ),
+
+            BookAudioItem(
+                "120",
+                "One hundred and twenty",
+                0, 0, 0, true
+            ),
+
+            BookAudioItem(
+                "1100",
+                "Eleven hundred",
+                0, 0, 0, true
+            ),
+
+            BookAudioItem(
+                "4500",
+                "Forty-five hundred",
+                0, 0, 0, true
+            ),
+
+            BookAudioItem(
+                "1,000",
+                "One thousand",
+                0, 0, 0, true
+            ),
+
+            BookAudioItem(
+                "10,000",
+                "Ten thousand",
+                0, 0, 0, true
+            ),
+
+            BookAudioItem(
+                "100,000",
+                "One hundred thousand",
+                0, 0, 0, true
+            ),
+
+            BookAudioItem(
+                "1,000,000",
+                "One million",
+                0, 0, 0, true
+            ),
+
+            BookAudioItem(
+                "1,000,000,000",
+                "One billion",
+                0, 0, 0, true
+            ),
+
+            BookAudioItem(
+                "1,000,000,000,000",
+                "One trillion",
+                0, 0, 0, true
+            )
+        )
+    }
     val bottomTitle = if (useNumberSection) {
         BookAudioItem("NUMBERS", "", 0, 0, 0, true)
     } else {
         bookData.alphabetTitle
     }
-    val bottomItems = if (useNumberSection) numberItems else bookData.alphabet
+    val bottomItems = when {
+        useAdvancedNumberSection ->
+            advancedNumberItems
+
+        useBasicNumberSection ->
+            numberItems
+
+        else ->
+            bookData.alphabet
+    }
 
     val context = LocalContext.current
     val handler = remember { Handler(Looper.getMainLooper()) }
@@ -143,15 +234,72 @@ fun BookScreen(
         textToSpeech.stop()
     }
 
-    fun speakText(text: String, queueMode: Int = TextToSpeech.QUEUE_FLUSH, utteranceId: String = "book_tts") {
+    fun speakText(
+        text: String,
+        queueMode: Int = TextToSpeech.QUEUE_FLUSH,
+        utteranceId: String = "book_tts"
+    ) {
         if (!ttsReady || text.isBlank()) return
-        textToSpeech.speak(text, queueMode, null, utteranceId)
+
+        textToSpeech.speak(
+            text,
+            queueMode,
+            null,
+            utteranceId
+        )
+    }
+
+    fun speakBookText(
+        text: String,
+        queueMode: Int = TextToSpeech.QUEUE_FLUSH,
+        utteranceId: String = "book_tts"
+    ) {
+        if (!ttsReady || text.isBlank()) return
+
+        val parts =
+            text
+                .split(Regex("\\s*/\\s*"))
+                .map { it.trim() }
+                .filter { it.isNotBlank() }
+
+        if (parts.size <= 1) {
+            speakText(
+                text,
+                queueMode,
+                utteranceId
+            )
+            return
+        }
+
+        parts.forEachIndexed { index, part ->
+
+            speakText(
+                part,
+                if (index == 0)
+                    queueMode
+                else
+                    TextToSpeech.QUEUE_ADD,
+                "${utteranceId}_part_$index"
+            )
+
+            if (index < parts.lastIndex) {
+                textToSpeech.playSilentUtterance(
+                    1000L,
+                    TextToSpeech.QUEUE_ADD,
+                    "${utteranceId}_pause_$index"
+                )
+            }
+        }
     }
 
     fun playSegment(item: BookAudioItem) {
         stop()
         if (item.audioResId == 0) {
-            speakText(item.english, TextToSpeech.QUEUE_FLUSH, "book_${item.english}")
+            speakBookText(
+                item.ttsText ?: item.english,
+                TextToSpeech.QUEUE_FLUSH,
+                "book_${item.english}"
+            )
             return
         }
         val currentPlayer = MediaPlayer.create(context, item.audioResId) ?: return
@@ -183,17 +331,46 @@ fun BookScreen(
             val chunks = mutableListOf<String>()
             chunks.add(bookData.title.english)
             chunks.add(bookData.verbsTitle.english)
-            bookData.verbs.forEach { chunks.add(it.english) }
+            bookData.verbs.forEach { chunks.add(it.ttsText ?: it.english) }
             chunks.add(bookData.vocabularyTitle.english)
-            bookData.vocabulary.forEach { chunks.add(it.english) }
+            bookData.vocabulary.forEach {
+                chunks.add(it.ttsText ?: it.english)
+            }
+
+            if (lessonName == "Lesson 7") {
+
+                chunks.add("ADJECTIVES")
+
+                Lesson7BookData.adjectives.forEach {
+                    chunks.add(it.ttsText ?: it.english)
+                }
+
+                chunks.add("ADVERBS")
+
+                Lesson7BookData.adverbs.forEach {
+                    chunks.add(it.ttsText ?: it.english)
+                }
+            }
             chunks.add(bookData.expressionsTitle.english)
-            bookData.expressions.forEach { chunks.add(it.english) }
+            bookData.expressions.forEach { chunks.add(it.ttsText ?: it.english) }
             chunks.add(bookData.grammarTitle.english)
-            bookData.grammarSentences.forEach { chunks.add(it.english) }
+
+            if (lessonName == "Lesson 7") {
+                Lesson7BookData.grammarWords.forEach {
+                    chunks.add(it.ttsText ?: it.english)
+                }
+            }
+
+            bookData.grammarSentences.forEach {
+                chunks.add(it.ttsText ?: it.english)
+            }
             chunks.forEachIndexed { index, text ->
-                speakText(
+                speakBookText(
                     text,
-                    if (index == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD,
+                    if (index == 0)
+                        TextToSpeech.QUEUE_FLUSH
+                    else
+                        TextToSpeech.QUEUE_ADD,
                     "book_all_$index"
                 )
 
@@ -298,9 +475,98 @@ fun BookScreen(
                 WordGrid(bookData.verbs, if (lessonName == "Lesson 6") 2 else 3, ::playSegment)
             }
 
-            FramedSection {
-                SectionTitle(bookData.vocabularyTitle) { playSegment(bookData.vocabularyTitle) }
-                WordGrid(bookData.vocabulary, 3, ::playSegment)
+            if (lessonName == "Lesson 7") {
+
+                FramedSection {
+
+                    SectionTitle(
+                        bookData.vocabularyTitle
+                    ) {
+                        playSegment(
+                            bookData.vocabularyTitle
+                        )
+                    }
+
+
+                    SectionTitle(
+                        BookAudioItem(
+                            "NOUNS",
+                            "",
+                            0, 0, 0, true
+                        )
+                    ) {
+                        speakBookText("NOUNS")
+                    }
+
+                    WordGrid(
+                        Lesson7BookData.nouns,
+                        3,
+                        ::playSegment
+                    )
+
+
+                    Spacer(
+                        Modifier.height(10.dp)
+                    )
+
+
+                    SectionTitle(
+                        BookAudioItem(
+                            "ADJECTIVES",
+                            "",
+                            0, 0, 0, true
+                        )
+                    ) {
+                        speakBookText("ADJECTIVES")
+                    }
+
+                    WordGrid(
+                        Lesson7BookData.adjectives,
+                        3,
+                        ::playSegment
+                    )
+
+
+                    Spacer(
+                        Modifier.height(10.dp)
+                    )
+
+
+                    SectionTitle(
+                        BookAudioItem(
+                            "ADVERBS",
+                            "",
+                            0, 0, 0, true
+                        )
+                    ) {
+                        speakBookText("ADVERBS")
+                    }
+
+                    WordGrid(
+                        Lesson7BookData.adverbs,
+                        2,
+                        ::playSegment
+                    )
+                }
+
+            } else {
+
+                FramedSection {
+
+                    SectionTitle(
+                        bookData.vocabularyTitle
+                    ) {
+                        playSegment(
+                            bookData.vocabularyTitle
+                        )
+                    }
+
+                    WordGrid(
+                        bookData.vocabulary,
+                        3,
+                        ::playSegment
+                    )
+                }
             }
 
             FramedSection {
@@ -327,7 +593,24 @@ fun BookScreen(
                     )
                 }
 
-                WordGrid(bookData.grammarSentences, 2, ::playSegment)
+                if (lessonName == "Lesson 7") {
+
+                    WordGrid(
+                        Lesson7BookData.grammarWords,
+                        3,
+                        ::playSegment
+                    )
+
+                    Spacer(
+                        Modifier.height(8.dp)
+                    )
+                }
+
+                WordGrid(
+                    bookData.grammarSentences,
+                    2,
+                    ::playSegment
+                )
             }
 
             Row(
@@ -352,7 +635,16 @@ fun BookScreen(
                     )
                 }
                 ArtButton(
-                    text = if (useNumberSection) "▶ 1-20" else "▶ ABC",
+                    text = when {
+                        useAdvancedNumberSection ->
+                            "▶ 20+"
+
+                        useBasicNumberSection ->
+                            "▶ 1-20"
+
+                        else ->
+                            "▶ ABC"
+                    },
                     onClick = { playBottomSection() },
                     modifier = Modifier.width(95.dp),
                     heightDp = 46,
