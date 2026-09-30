@@ -294,3 +294,376 @@ private val lesson8WrittenPracticeSentences = arrayOf(
     "Aquela igreja não falava a minha língua, deixa pra lá." to
         "That church didn't speak my language, never mind."
 )
+
+/*
+ * Additional PRACTICE-ONLY variants from Lesson 8.
+ *
+ * Spoken/Written Homework keep their normal numbered pools.
+ *
+ * Excluded where a literal slash substitution would create
+ * unnatural English or an unclear Portuguese/English pair.
+ */
+object Lesson8PracticeExtraData {
+
+    val sentences = arrayOf(
+
+        // --------------------------------------------------------
+        // 1. Verb review
+        // --------------------------------------------------------
+
+        SpokenHomeworkSentence(
+            "Gostar.",
+            "To like."
+        ),
+
+        SpokenHomeworkSentence(
+            "Estudar.",
+            "To study."
+        ),
+
+        SpokenHomeworkSentence(
+            "Falar.",
+            "To speak."
+        ),
+
+        SpokenHomeworkSentence(
+            "Querer.",
+            "To want."
+        ),
+
+
+        // --------------------------------------------------------
+        // 2. Present / past forms
+        // --------------------------------------------------------
+
+        SpokenHomeworkSentence(
+            "Eu como.",
+            "I eat."
+        ),
+
+        SpokenHomeworkSentence(
+            "Eu gosto.",
+            "I like."
+        ),
+
+        SpokenHomeworkSentence(
+            "Eu gostei.",
+            "I liked."
+        ),
+
+        SpokenHomeworkSentence(
+            "Eu estudo.",
+            "I study."
+        ),
+
+        SpokenHomeworkSentence(
+            "Eu estudei.",
+            "I studied."
+        ),
+
+        SpokenHomeworkSentence(
+            "Eu falo.",
+            "I speak."
+        ),
+
+        SpokenHomeworkSentence(
+            "Eu falei.",
+            "I spoke."
+        ),
+
+
+        // --------------------------------------------------------
+        // 3. Drinks
+        // --------------------------------------------------------
+
+        SpokenHomeworkSentence(
+            "Eu bebi suco ontem.",
+            "I drank juice yesterday."
+        ),
+
+        SpokenHomeworkSentence(
+            "Eu bebi cerveja ontem.",
+            "I drank beer yesterday."
+        ),
+
+        SpokenHomeworkSentence(
+            "Eu bebi vinho ontem.",
+            "I drank wine yesterday."
+        ),
+
+
+        // --------------------------------------------------------
+        // 4. Subject / tense substitutions
+        // --------------------------------------------------------
+
+        SpokenHomeworkSentence(
+            "Ele come carne no restaurante.",
+            "He eats meat in the restaurant."
+        ),
+
+        SpokenHomeworkSentence(
+            "Ela come carne no restaurante.",
+            "She eats meat in the restaurant."
+        ),
+
+        SpokenHomeworkSentence(
+            "Eles comem carne no restaurante.",
+            "They eat meat in the restaurant."
+        ),
+
+
+        // --------------------------------------------------------
+        // 5. Like
+        // --------------------------------------------------------
+
+        SpokenHomeworkSentence(
+            "Ele gosta da comida?",
+            "Does he like the food?"
+        ),
+
+        SpokenHomeworkSentence(
+            "Ela gosta da comida?",
+            "Does she like the food?"
+        ),
+
+
+        // --------------------------------------------------------
+        // 6. Who
+        // --------------------------------------------------------
+
+        SpokenHomeworkSentence(
+            "Quem bebe cerveja?",
+            "Who drinks beer?"
+        ),
+
+        SpokenHomeworkSentence(
+            "Quem bebe a cerveja?",
+            "Who drinks the beer?"
+        ),
+
+
+        // --------------------------------------------------------
+        // 7. Sports / instruments
+        // --------------------------------------------------------
+
+        SpokenHomeworkSentence(
+            "Ontem eu toquei piano, hoje eu quero tocar violino.",
+            "Yesterday I played the piano, today I want to play the violin."
+        ),
+
+
+        // --------------------------------------------------------
+        // 8. School
+        // --------------------------------------------------------
+
+        SpokenHomeworkSentence(
+            "Ele não estudou nesta escola.",
+            "He didn't study in this school."
+        ),
+
+
+        // --------------------------------------------------------
+        // 11. When
+        // --------------------------------------------------------
+
+        SpokenHomeworkSentence(
+            "Quando você falou em casa?",
+            "When did you speak at home?"
+        ),
+
+        SpokenHomeworkSentence(
+            "Quando você bebeu em casa?",
+            "When did you drink at home?"
+        ),
+
+
+        // --------------------------------------------------------
+        // 12. Buying
+        // --------------------------------------------------------
+
+        SpokenHomeworkSentence(
+            "Eu não comprei um piano ano passado.",
+            "I didn't buy a piano last year."
+        ),
+
+
+        // --------------------------------------------------------
+        // 14. Many / a lot of
+        // --------------------------------------------------------
+
+        SpokenHomeworkSentence(
+            "Ele quis muitos jantares.",
+            "He wanted many dinners."
+        ),
+
+        SpokenHomeworkSentence(
+            "Ele quis muitos almoços.",
+            "He wanted many lunches."
+        ),
+
+
+        // --------------------------------------------------------
+        // 15. Meals
+        // --------------------------------------------------------
+
+        SpokenHomeworkSentence(
+            "Eu comi pão e queijo no brunch.",
+            "I ate bread and cheese for brunch."
+        ),
+
+        SpokenHomeworkSentence(
+            "Eu comi pão e queijo na janta.",
+            "I ate bread and cheese for dinner."
+        ),
+
+
+        // --------------------------------------------------------
+        // 16. Drinks
+        // --------------------------------------------------------
+
+        SpokenHomeworkSentence(
+            "Ela queria beber cerveja gelada, mas eu não.",
+            "She wanted to drink cold beer, but I didn't."
+        ),
+
+        SpokenHomeworkSentence(
+            "Ela queria beber água, mas eu não.",
+            "She wanted to drink water, but I didn't."
+        ),
+
+
+        // --------------------------------------------------------
+        // 17. Subjects
+        // --------------------------------------------------------
+
+        SpokenHomeworkSentence(
+            "Onde ele foi depois da chuva?",
+            "Where did he go after the rain?"
+        ),
+
+        SpokenHomeworkSentence(
+            "Onde nós fomos depois da chuva?",
+            "Where did we go after the rain?"
+        ),
+
+        SpokenHomeworkSentence(
+            "Onde eles foram depois da chuva?",
+            "Where did they go after the rain?"
+        ),
+
+        SpokenHomeworkSentence(
+            "Onde eu fui depois da chuva?",
+            "Where did I go after the rain?"
+        ),
+
+
+        // --------------------------------------------------------
+        // 19. Who
+        // --------------------------------------------------------
+
+        SpokenHomeworkSentence(
+            "De quem ele gosta?",
+            "Who does he like?"
+        ),
+
+        SpokenHomeworkSentence(
+            "Quem você prefere?",
+            "Who do you prefer?"
+        ),
+
+
+        // --------------------------------------------------------
+        // 22. Wanted / needed
+        // --------------------------------------------------------
+
+        SpokenHomeworkSentence(
+            "Eu não precisei fechar a janela à noite.",
+            "I didn't need to close the window at night."
+        ),
+
+
+        // --------------------------------------------------------
+        // 23. Sleep
+        // --------------------------------------------------------
+
+        SpokenHomeworkSentence(
+            "Onde ele dormiu ontem?",
+            "Where did he sleep yesterday?"
+        ),
+
+        SpokenHomeworkSentence(
+            "Onde ela dormiu ontem?",
+            "Where did she sleep yesterday?"
+        ),
+
+
+        // --------------------------------------------------------
+        // 24. Languages
+        // --------------------------------------------------------
+
+        SpokenHomeworkSentence(
+            "Nós falamos espanhol ontem, hoje queremos falar francês.",
+            "We spoke Spanish yesterday, today we want to speak French."
+        ),
+
+        SpokenHomeworkSentence(
+            "Nós falamos alemão ontem, hoje queremos falar português.",
+            "We spoke German yesterday, today we want to speak Portuguese."
+        ),
+
+
+        // --------------------------------------------------------
+        // 26. Comparisons
+        // --------------------------------------------------------
+
+        SpokenHomeworkSentence(
+            "Ele bebeu mais do que eu.",
+            "He drank more than I did."
+        ),
+
+        SpokenHomeworkSentence(
+            "Ele comeu mais do que eu.",
+            "He ate more than I did."
+        ),
+
+        SpokenHomeworkSentence(
+            "Ele estudou mais do que eu.",
+            "He studied more than I did."
+        ),
+
+        SpokenHomeworkSentence(
+            "Ele queria mais do que eu.",
+            "He wanted more than I did."
+        ),
+
+
+        // --------------------------------------------------------
+        // 27. Store / meals
+        // --------------------------------------------------------
+
+        SpokenHomeworkSentence(
+            "Esta loja vende arroz e feijão na janta.",
+            "This store sells rice and beans for dinner."
+        ),
+
+        SpokenHomeworkSentence(
+            "Aquela loja vende arroz e feijão no almoço.",
+            "That store sells rice and beans for lunch."
+        ),
+
+
+        // --------------------------------------------------------
+        // 29. Instruments / sport
+        // --------------------------------------------------------
+
+        SpokenHomeworkSentence(
+            "Eu não toquei violão ontem.",
+            "I didn't play the guitar yesterday."
+        ),
+
+        SpokenHomeworkSentence(
+            "Eu não joguei tênis ontem.",
+            "I didn't play tennis yesterday."
+        )
+    )
+}
