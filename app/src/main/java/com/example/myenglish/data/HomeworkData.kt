@@ -19,36 +19,28 @@ object HomeworkData {
             else -> emptyArray()
         }
 
-        return if (lessonNumber(lessonName) < 11) {
 
-            sentences
-                .filterNot {
-                    containsEarlyVerbToBe(it.correctText)
-                }
-                .mapIndexed { index, sentence ->
 
-                    sentence.copy(
-                        label =
-                            if (lessonName == "Lesson 5") {
-                                sentence.label
-                            } else {
-                                "Sentence ${index + 1}"
-                            },
-
-                        correctText =
-                            correctedListeningText(
-                                lessonName = lessonName,
-                                text = sentence.correctText
-                            )
-                    )
-                }
-                .toTypedArray()
-
-        } else {
-            sentences
-        }
+        /*
+         * Listening homework is tied to a fixed numbered
+         * recording.
+         *
+         * NEVER remove sentences here after audio timing
+         * has been assigned. Filtering one phrase shifts
+         * every following audio segment.
+         *
+         * Curriculum filtering remains appropriate for
+         * generated Written/Spoken material, but not for
+         * these exact listening recordings.
+         */
+        return sentences
+            .mapIndexed { index, sentence ->
+                sentence.copy(
+                    label = "Sentence ${index + 1}"
+                )
+            }
+            .toTypedArray()
     }
-
 
     fun audioResIdForLesson(
         context: Context,
