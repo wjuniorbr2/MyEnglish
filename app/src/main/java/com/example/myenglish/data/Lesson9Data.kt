@@ -239,3 +239,327 @@ private val lesson9WrittenPracticeSentences = arrayOf(
     "O gato grande comeu a comida dele." to
         "The big cat ate his food."
 )
+
+/*
+ * Additional PRACTICE-ONLY variants from Lesson 9.
+ *
+ * Lesson 9 introduces subject/object pronouns and possessives,
+ * so many of the source substitutions deliberately exercise
+ * those forms.
+ *
+ * Homework remains unchanged.
+ */
+object Lesson9PracticeExtraData {
+
+    val sentences = arrayOf(
+
+        // --------------------------------------------------------
+        // 1. far / near / close to
+        // --------------------------------------------------------
+
+        SpokenHomeworkSentence(
+            "Eu trabalho perto do banco.",
+            "I work near the bank."
+        ),
+
+        SpokenHomeworkSentence(
+            "Eu trabalho próximo ao banco.",
+            "I work close to the bank."
+        ),
+
+        SpokenHomeworkSentence(
+            "Eu trabalho longe da escola.",
+            "I work far from the school."
+        ),
+
+
+        // --------------------------------------------------------
+        // 2. Time
+        // --------------------------------------------------------
+
+        SpokenHomeworkSentence(
+            "A bicicleta dele funcionou bem hoje.",
+            "His bicycle worked well today."
+        ),
+
+
+        // --------------------------------------------------------
+        // 3. Object pronouns
+        // --------------------------------------------------------
+
+        SpokenHomeworkSentence(
+            "Espera aí, eu preciso falar com ele antes.",
+            "Wait a second, I need to speak with him first."
+        ),
+
+        SpokenHomeworkSentence(
+            "Espera aí, eu preciso falar com eles antes.",
+            "Wait a second, I need to speak with them first."
+        ),
+
+        SpokenHomeworkSentence(
+            "Espera aí, eu preciso falar com você antes.",
+            "Wait a second, I need to speak with you first."
+        ),
+
+
+        // --------------------------------------------------------
+        // 4. Speak / had to
+        // --------------------------------------------------------
+
+        SpokenHomeworkSentence(
+            "Ele falou com ela ontem.",
+            "He spoke with her yesterday."
+        ),
+
+        SpokenHomeworkSentence(
+            "Ele falou conosco ontem.",
+            "He spoke with us yesterday."
+        ),
+
+
+        // --------------------------------------------------------
+        // 5. Possessives
+        // --------------------------------------------------------
+
+        SpokenHomeworkSentence(
+            "Desta vez ele quer abrir a conta de email dele.",
+            "This time he wants to open his email account."
+        ),
+
+
+        // --------------------------------------------------------
+        // 6. Write / read
+        // --------------------------------------------------------
+
+        SpokenHomeworkSentence(
+            "Eu gostei de escrever um livro.",
+            "I liked to write a book."
+        ),
+
+        SpokenHomeworkSentence(
+            "Eu gosto de ler um livro.",
+            "I like to read a book."
+        ),
+
+
+        // --------------------------------------------------------
+        // 7. Manager + possessives
+        // --------------------------------------------------------
+
+        SpokenHomeworkSentence(
+            "Nosso gerente não abriu a conta no mês passado.",
+            "Our manager didn't open the account last month."
+        ),
+
+        SpokenHomeworkSentence(
+            "O gerente deles não abriu a conta no mês passado.",
+            "Their manager didn't open the account last month."
+        ),
+
+
+        // --------------------------------------------------------
+        // 8. Name / last name
+        // --------------------------------------------------------
+
+        SpokenHomeworkSentence(
+            "Ela não gosta do sobrenome dela.",
+            "She doesn't like her last name."
+        ),
+
+        SpokenHomeworkSentence(
+            "Ele não gosta do sobrenome dele.",
+            "He doesn't like his last name."
+        ),
+
+        SpokenHomeworkSentence(
+            "Você não gosta do seu sobrenome.",
+            "You don't like your last name."
+        ),
+
+
+        // --------------------------------------------------------
+        // 9. Boss / manager
+        // --------------------------------------------------------
+
+        SpokenHomeworkSentence(
+            "O chefe dele foi pra casa.",
+            "His boss went home."
+        ),
+
+        SpokenHomeworkSentence(
+            "O gerente foi pra casa.",
+            "The manager went home."
+        ),
+
+
+        // --------------------------------------------------------
+        // 10. Have time
+        // --------------------------------------------------------
+
+        SpokenHomeworkSentence(
+            "Nós não temos tempo, até logo.",
+            "We don't have time, so long."
+        ),
+
+
+        // --------------------------------------------------------
+        // 11. Possessive adjectives
+        // --------------------------------------------------------
+
+        SpokenHomeworkSentence(
+            "Ele foi pra casa dele depois da aula ontem?",
+            "Did he go to his house after class yesterday?"
+        ),
+
+        SpokenHomeworkSentence(
+            "Eles foram pra casa deles depois da aula ontem?",
+            "Did they go to their house after class yesterday?"
+        ),
+
+
+        // --------------------------------------------------------
+        // 12. Read
+        // --------------------------------------------------------
+
+        SpokenHomeworkSentence(
+            "Eu li esse livro ontem, mas eu não entendi.",
+            "I read this book yesterday, but I didn't understand."
+        ),
+
+
+        // --------------------------------------------------------
+        // 13. Object IT
+        // --------------------------------------------------------
+
+        SpokenHomeworkSentence(
+            "O livro de história veio, você quer lê-lo?",
+            "The history book came, do you want to read it?"
+        ),
+
+        SpokenHomeworkSentence(
+            "O livro de história veio, você quer comprá-lo?",
+            "The history book came, do you want to buy it?"
+        ),
+
+
+        // --------------------------------------------------------
+        // 14. me / us / him
+        // --------------------------------------------------------
+
+        SpokenHomeworkSentence(
+            "O professor não tinha nenhum exemplo pra nós.",
+            "The teacher didn't have any examples for us."
+        ),
+
+        SpokenHomeworkSentence(
+            "O professor não tinha nenhum exemplo pra ele.",
+            "The teacher didn't have any examples for him."
+        ),
+
+
+        // --------------------------------------------------------
+        // 15. Meals
+        // --------------------------------------------------------
+
+        SpokenHomeworkSentence(
+            "Ele nunca comeu pão com ovo na janta.",
+            "He never ate bread with egg for dinner."
+        ),
+
+        SpokenHomeworkSentence(
+            "Ele nunca comeu pão com ovo no almoço.",
+            "He never ate bread with egg for lunch."
+        ),
+
+
+        // --------------------------------------------------------
+        // 16. Possessive pronouns
+        // --------------------------------------------------------
+
+        SpokenHomeworkSentence(
+            "O carro dele é lindo, mas você gosta do seu?",
+            "His car is beautiful, but do you like yours?"
+        ),
+
+        SpokenHomeworkSentence(
+            "O seu carro é lindo, mas você gosta do nosso?",
+            "Your car is beautiful, but do you like ours?"
+        ),
+
+
+        // --------------------------------------------------------
+        // 17. Far from
+        // --------------------------------------------------------
+
+        SpokenHomeworkSentence(
+            "O vizinho dele teve que trabalhar longe do banco.",
+            "His neighbor had to work far from the bank."
+        ),
+
+
+        // --------------------------------------------------------
+        // 18. Parents + pronouns
+        // --------------------------------------------------------
+
+        SpokenHomeworkSentence(
+            "Os pais dele só vieram para falar com ele.",
+            "His parents only came to speak with him."
+        ),
+
+        SpokenHomeworkSentence(
+            "Os pais dela só vieram para falar com ela.",
+            "Her parents only came to speak with her."
+        ),
+
+
+        // --------------------------------------------------------
+        // 19. Last name
+        // --------------------------------------------------------
+
+        SpokenHomeworkSentence(
+            "Você entendeu o sobrenome deles?",
+            "Did you understand their last name?"
+        ),
+
+
+        // --------------------------------------------------------
+        // 20. Subject pronouns
+        // --------------------------------------------------------
+
+        SpokenHomeworkSentence(
+            "Ela falou, mas eu não entendi.",
+            "She spoke, but I didn't understand."
+        ),
+
+        SpokenHomeworkSentence(
+            "Eles falaram, mas eu não entendi.",
+            "They spoke, but I didn't understand."
+        ),
+
+
+        // --------------------------------------------------------
+        // 21. Possessive adjectives
+        // --------------------------------------------------------
+
+        SpokenHomeworkSentence(
+            "Você gostou da comida dele?",
+            "Did you like his food?"
+        ),
+
+        SpokenHomeworkSentence(
+            "Você gostou da comida dela?",
+            "Did you like her food?"
+        ),
+
+
+        // --------------------------------------------------------
+        // 22. Cat / dog
+        // --------------------------------------------------------
+
+        SpokenHomeworkSentence(
+            "O cachorro pequeno comeu a comida dele.",
+            "The small dog ate his food."
+        )
+    )
+}
