@@ -15,6 +15,7 @@ object HomeworkData {
             "Lesson 4" -> Lesson4ListeningData.sentences
             "Lesson 5" -> Lesson5ListeningData.sentences
             "Lesson 6" -> Lesson6ListeningData.sentences
+            "Lesson 7" -> Lesson7ListeningData.sentences
             else -> emptyArray()
         }
 
@@ -61,6 +62,7 @@ object HomeworkData {
             "Lesson 4" -> Lesson4ListeningData.AUDIO_RES_ID
             "Lesson 5" -> Lesson5ListeningData.AUDIO_RES_ID
             "Lesson 6" -> Lesson6ListeningData.AUDIO_RES_ID
+            "Lesson 7" -> Lesson7ListeningData.AUDIO_RES_ID
             else -> 0
         }
     }
@@ -129,15 +131,8 @@ object HomeworkData {
     fun hasListeningHomework(
         lessonName: String
     ): Boolean {
-
-        return lessonName == "Lesson 1" ||
-                lessonName == "Lesson 2" ||
-                lessonName == "Lesson 3" ||
-                lessonName == "Lesson 4" ||
-                lessonName == "Lesson 5" ||
-                lessonName == "Lesson 6"
+        return lessonNumber(lessonName) in 1..7
     }
-
 
     fun hasSpokenHomework(
         lessonName: String

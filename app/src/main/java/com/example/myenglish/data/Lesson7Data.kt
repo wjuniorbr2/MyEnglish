@@ -1,5 +1,7 @@
 package com.example.myenglish.data
 
+import com.example.myenglish.R
+
 object Lesson7BookData : BookLessonData {
 
     override val bookAudioResId = 0
@@ -300,6 +302,236 @@ object Lesson7BookData : BookLessonData {
         Lesson1BookData.alphabet
 }
 
+
+
+object Lesson7ListeningData {
+
+    val AUDIO_RES_ID =
+        R.raw.lesson7
+
+
+    /*
+     * Automatically synchronized from Homework Lesson 7 MP3.
+     *
+     * Each range begins just before the spoken item number
+     * and ends safely in the silence before the next number.
+     *
+     * Audio structure:
+     * intro + 30 x (number + sentence)
+     */
+    val sentences = arrayOf(
+
+        HomeworkSentence(
+            "Sentence 1",
+            "We don't buy old cars here, only new cars.",
+            6450,
+            11830
+        ),
+
+        HomeworkSentence(
+            "Sentence 2",
+            "Does he always speak Chinese with you?",
+            12610,
+            16970
+        ),
+
+        HomeworkSentence(
+            "Sentence 3",
+            "What do you sell at your house?",
+            17760,
+            22195
+        ),
+
+        HomeworkSentence(
+            "Sentence 4",
+            "We sell glasses but not cups, I'm sorry.",
+            22940,
+            28200
+        ),
+
+        HomeworkSentence(
+            "Sentence 5",
+            "Good idea. You buy the glasses, I buy the soda, and she buys the food.",
+            28840,
+            35020
+        ),
+
+        HomeworkSentence(
+            "Sentence 6",
+            "Today I sleep in your house, but tomorrow you sleep in my house.",
+            35650,
+            41755
+        ),
+
+        HomeworkSentence(
+            "Sentence 7",
+            "Excuse me, I need to buy food for my family.",
+            42690,
+            48065
+        ),
+
+        HomeworkSentence(
+            "Sentence 8",
+            "How does he write in Chinese?",
+            48890,
+            53050
+        ),
+
+        HomeworkSentence(
+            "Sentence 9",
+            "My room has a pretty table too.",
+            53740,
+            58365
+        ),
+
+        HomeworkSentence(
+            "Sentence 10",
+            "Where does your dad play chess?",
+            59100,
+            63985
+        ),
+
+        HomeworkSentence(
+            "Sentence 11",
+            "Don't sleep, work more.",
+            64700,
+            69220
+        ),
+
+        HomeworkSentence(
+            "Sentence 12",
+            "My mom and I like to read books about your country.",
+            69970,
+            75755
+        ),
+
+        HomeworkSentence(
+            "Sentence 13",
+            "Your daughter does not want to start the lesson.",
+            76600,
+            81595
+        ),
+
+        HomeworkSentence(
+            "Sentence 14",
+            "Your happy life starts now.",
+            82380,
+            86735
+        ),
+
+        HomeworkSentence(
+            "Sentence 15",
+            "I sell many good things, but not bad ones.",
+            87520,
+            93250
+        ),
+
+        HomeworkSentence(
+            "Sentence 16",
+            "A plate with rice, beans and meat on table fifteen.",
+            93940,
+            99800
+        ),
+
+        HomeworkSentence(
+            "Sentence 17",
+            "My dad reads a book, drinks a glass of wine, and after he goes to sleep.",
+            100580,
+            108055
+        ),
+
+        HomeworkSentence(
+            "Sentence 18",
+            "He likes football, but I don't.",
+            108840,
+            113600
+        ),
+
+        HomeworkSentence(
+            "Sentence 19",
+            "They also sell to your friends.",
+            114460,
+            119255
+        ),
+
+        HomeworkSentence(
+            "Sentence 20",
+            "This child studies at my school too.",
+            120210,
+            125275
+        ),
+
+        HomeworkSentence(
+            "Sentence 21",
+            "Does she sell things downtown?",
+            126190,
+            131280
+        ),
+
+        HomeworkSentence(
+            "Sentence 22",
+            "I have a handsome son.",
+            132170,
+            136540
+        ),
+
+        HomeworkSentence(
+            "Sentence 23",
+            "You don't want to sleep, drink some coffee. It works.",
+            137410,
+            143795
+        ),
+
+        HomeworkSentence(
+            "Sentence 24",
+            "He has an ugly sister, never mind.",
+            144380,
+            149445
+        ),
+
+        HomeworkSentence(
+            "Sentence 25",
+            "Don't they learn to play chess here?",
+            150380,
+            155450
+        ),
+
+        HomeworkSentence(
+            "Sentence 26",
+            "Take your time, the teacher has to drink some water now.",
+            156180,
+            161720
+        ),
+
+        HomeworkSentence(
+            "Sentence 27",
+            "Don't worry, that person doesn't speak Portuguese.",
+            162580,
+            168550
+        ),
+
+        HomeworkSentence(
+            "Sentence 28",
+            "The door opens in the morning and only closes at night.",
+            169220,
+            175560
+        ),
+
+        HomeworkSentence(
+            "Sentence 29",
+            "My dog never learns, it always plays in the house.",
+            176360,
+            182630
+        ),
+
+        HomeworkSentence(
+            "Sentence 30",
+            "Your people prefer meat than fish.",
+            183620,
+            187715
+        )
+    )
+}
 
 object Lesson7SpokenData {
 
