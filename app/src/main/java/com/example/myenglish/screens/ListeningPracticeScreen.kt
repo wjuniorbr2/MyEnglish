@@ -245,6 +245,8 @@ fun ListeningPracticeScreen(
         val report = buildReport()
 
         sendHomeworkReportToTeacher(
+            context = context,
+            queueOnFailure = true,
             studentName = studentName,
             lessonName = name,
             homeworkType = "Listening practice",

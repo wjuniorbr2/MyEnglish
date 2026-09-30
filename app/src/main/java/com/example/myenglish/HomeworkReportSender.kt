@@ -1,4 +1,9 @@
 package com.example.myenglish
+import java.util.concurrent.atomic.AtomicBoolean
+import java.util.UUID
+import org.json.JSONObject
+import org.json.JSONArray
+import android.content.Context
 
 import android.util.Log
 import java.io.OutputStreamWriter
@@ -17,7 +22,427 @@ private var latestReportFailure = ""
 
 fun latestReportFailureDetail(): String = latestReportFailure
 
+private const val PENDING_REPORT_PREFS =
+    "my_english_pending_reports"
+
+private const val PENDING_PRACTICE_REPORTS_KEY =
+    "pending_practice_reports"
+
+
+private data class PendingPracticeReport(
+    val submissionId: String,
+    val studentName: String,
+    val lessonName: String,
+    val homeworkType: String,
+    val scoreText: String,
+    val report: String,
+    val createdAtMillis: Long
+)
+
+
+private val pendingPracticeReportLock =
+    Any()
+
+private val pendingPracticeRetryRunning =
+    AtomicBoolean(false)
+
+
+private fun buildHomeworkReportPostData(
+    submissionId: String,
+    studentName: String,
+    lessonName: String,
+    homeworkType: String,
+    scoreText: String,
+    report: String
+): String {
+
+    return "studentName=" +
+            encodeForPost(studentName) +
+            "&lessonName=" +
+            encodeForPost(lessonName) +
+            "&homeworkType=" +
+            encodeForPost(homeworkType) +
+            "&scoreText=" +
+            encodeForPost(scoreText) +
+            "&report=" +
+            encodeForPost(report) +
+            "&submissionId=" +
+            encodeForPost(submissionId)
+}
+
+
+private fun pendingPracticePrefs(
+    context: Context
+) =
+    context.getSharedPreferences(
+        PENDING_REPORT_PREFS,
+        Context.MODE_PRIVATE
+    )
+
+
+private fun loadPendingPracticeReports(
+    context: Context
+): List<PendingPracticeReport> {
+
+    synchronized(pendingPracticeReportLock) {
+
+        val raw =
+            pendingPracticePrefs(context)
+                .getString(
+                    PENDING_PRACTICE_REPORTS_KEY,
+                    "[]"
+                )
+                ?: "[]"
+
+
+        return try {
+
+            val array =
+                JSONArray(raw)
+
+            val reports =
+                mutableListOf<PendingPracticeReport>()
+
+
+            for (index in 0 until array.length()) {
+
+                val item =
+                    array.optJSONObject(index)
+                        ?: continue
+
+
+                val submissionId =
+                    item.optString(
+                        "submissionId"
+                    )
+
+                if (submissionId.isBlank()) {
+                    continue
+                }
+
+
+                reports.add(
+                    PendingPracticeReport(
+                        submissionId =
+                            submissionId,
+                        studentName =
+                            item.optString(
+                                "studentName"
+                            ),
+                        lessonName =
+                            item.optString(
+                                "lessonName"
+                            ),
+                        homeworkType =
+                            item.optString(
+                                "homeworkType"
+                            ),
+                        scoreText =
+                            item.optString(
+                                "scoreText"
+                            ),
+                        report =
+                            item.optString(
+                                "report"
+                            ),
+                        createdAtMillis =
+                            item.optLong(
+                                "createdAtMillis"
+                            )
+                    )
+                )
+            }
+
+
+            reports
+
+        } catch (error: Exception) {
+
+            Log.e(
+                REPORT_LOG_TAG,
+                "Could not read pending practice reports",
+                error
+            )
+
+            emptyList()
+        }
+    }
+}
+
+
+private fun savePendingPracticeReports(
+    context: Context,
+    reports: List<PendingPracticeReport>
+): Boolean {
+
+    synchronized(pendingPracticeReportLock) {
+
+        return try {
+
+            val array =
+                JSONArray()
+
+
+            reports.forEach { item ->
+
+                array.put(
+                    JSONObject()
+                        .put(
+                            "submissionId",
+                            item.submissionId
+                        )
+                        .put(
+                            "studentName",
+                            item.studentName
+                        )
+                        .put(
+                            "lessonName",
+                            item.lessonName
+                        )
+                        .put(
+                            "homeworkType",
+                            item.homeworkType
+                        )
+                        .put(
+                            "scoreText",
+                            item.scoreText
+                        )
+                        .put(
+                            "report",
+                            item.report
+                        )
+                        .put(
+                            "createdAtMillis",
+                            item.createdAtMillis
+                        )
+                )
+            }
+
+
+            pendingPracticePrefs(context)
+                .edit()
+                .putString(
+                    PENDING_PRACTICE_REPORTS_KEY,
+                    array.toString()
+                )
+                .commit()
+
+        } catch (error: Exception) {
+
+            Log.e(
+                REPORT_LOG_TAG,
+                "Could not save pending practice reports",
+                error
+            )
+
+            false
+        }
+    }
+}
+
+
+private fun queuePendingPracticeReport(
+    context: Context,
+    pending: PendingPracticeReport
+): Boolean {
+
+    synchronized(pendingPracticeReportLock) {
+
+        val existing =
+            loadPendingPracticeReports(context)
+
+
+        if (
+            existing.any {
+                it.submissionId ==
+                    pending.submissionId
+            }
+        ) {
+            return true
+        }
+
+
+        val saved =
+            savePendingPracticeReports(
+                context,
+                existing + pending
+            )
+
+
+        if (saved) {
+
+            Log.d(
+                REPORT_LOG_TAG,
+                "Practice report queued: " +
+                    pending.submissionId
+            )
+        }
+
+
+        return saved
+    }
+}
+
+
+private fun removePendingPracticeReport(
+    context: Context,
+    submissionId: String
+): Boolean {
+
+    synchronized(pendingPracticeReportLock) {
+
+        val remaining =
+            loadPendingPracticeReports(context)
+                .filterNot {
+                    it.submissionId ==
+                        submissionId
+                }
+
+
+        return savePendingPracticeReports(
+            context,
+            remaining
+        )
+    }
+}
+
+
+fun pendingPracticeReportCount(
+    context: Context
+): Int {
+
+    return loadPendingPracticeReports(
+        context.applicationContext
+    ).size
+}
+
+
+fun retryPendingPracticeReports(
+    context: Context
+) {
+
+    val appContext =
+        context.applicationContext
+
+
+    if (
+        !pendingPracticeRetryRunning
+            .compareAndSet(
+                false,
+                true
+            )
+    ) {
+        return
+    }
+
+
+    Thread {
+
+        try {
+
+            val pending =
+                loadPendingPracticeReports(
+                    appContext
+                )
+
+
+            if (pending.isEmpty()) {
+                return@Thread
+            }
+
+
+            Log.d(
+                REPORT_LOG_TAG,
+                "Retrying ${pending.size} " +
+                    "pending practice report(s)"
+            )
+
+
+            for (item in pending) {
+
+                latestReportFailure = ""
+
+
+                val success =
+                    try {
+
+                        postToReportEndpoint(
+                            buildHomeworkReportPostData(
+                                submissionId =
+                                    item.submissionId,
+                                studentName =
+                                    item.studentName,
+                                lessonName =
+                                    item.lessonName,
+                                homeworkType =
+                                    item.homeworkType,
+                                scoreText =
+                                    item.scoreText,
+                                report =
+                                    item.report
+                            )
+                        )
+
+                    } catch (error: Exception) {
+
+                        recordReportFailure(
+                            "${error.javaClass.simpleName}: " +
+                                "${error.message ?: "No error message"}",
+                            error
+                        )
+
+                        false
+                    }
+
+
+                if (!success) {
+
+                    /*
+                     * Most failures here are connectivity-wide.
+                     * Stop this retry pass and leave this report
+                     * plus everything after it safely queued.
+                     */
+                    break
+                }
+
+
+                if (
+                    removePendingPracticeReport(
+                        appContext,
+                        item.submissionId
+                    )
+                ) {
+
+                    Log.d(
+                        REPORT_LOG_TAG,
+                        "Queued practice report delivered: " +
+                            item.submissionId
+                    )
+
+                } else {
+
+                    /*
+                     * Do not continue if we cannot durably remove
+                     * a successfully sent item. That avoids sending
+                     * later items while persistence is unhealthy.
+                     */
+                    break
+                }
+            }
+
+        } finally {
+
+            pendingPracticeRetryRunning
+                .set(false)
+        }
+
+    }.start()
+}
+
+
 fun sendHomeworkReportToTeacher(
+    context: Context? = null,
+    queueOnFailure: Boolean = false,
     studentName: String,
     lessonName: String,
     homeworkType: String,
@@ -25,27 +450,104 @@ fun sendHomeworkReportToTeacher(
     report: String,
     onFinished: (Boolean) -> Unit
 ) {
+
+    val submissionId =
+        UUID.randomUUID()
+            .toString()
+
+
     Thread {
+
         latestReportFailure = ""
 
-        val success = try {
-            val postData =
-                "studentName=" + encodeForPost(studentName) +
-                    "&lessonName=" + encodeForPost(lessonName) +
-                    "&homeworkType=" + encodeForPost(homeworkType) +
-                    "&scoreText=" + encodeForPost(scoreText) +
-                    "&report=" + encodeForPost(report)
 
-            postToReportEndpoint(postData)
-        } catch (error: Exception) {
-            recordReportFailure(
-                "${error.javaClass.simpleName}: ${error.message ?: "No error message"}",
-                error
-            )
-            false
+        val success =
+            try {
+
+                postToReportEndpoint(
+                    buildHomeworkReportPostData(
+                        submissionId =
+                            submissionId,
+                        studentName =
+                            studentName,
+                        lessonName =
+                            lessonName,
+                        homeworkType =
+                            homeworkType,
+                        scoreText =
+                            scoreText,
+                        report =
+                            report
+                    )
+                )
+
+            } catch (error: Exception) {
+
+                recordReportFailure(
+                    "${error.javaClass.simpleName}: " +
+                        "${error.message ?: "No error message"}",
+                    error
+                )
+
+                false
+            }
+
+
+        if (success) {
+
+            onFinished(true)
+            return@Thread
         }
 
-        onFinished(success)
+
+        /*
+         * Only Practice reports opt into the offline outbox.
+         *
+         * Callback true means:
+         *   - delivered now, OR
+         *   - durably saved for automatic delivery later.
+         */
+        if (
+            queueOnFailure &&
+            context != null &&
+            homeworkType.contains(
+                "practice",
+                ignoreCase = true
+            )
+        ) {
+
+            val queued =
+                queuePendingPracticeReport(
+                    context.applicationContext,
+                    PendingPracticeReport(
+                        submissionId =
+                            submissionId,
+                        studentName =
+                            studentName,
+                        lessonName =
+                            lessonName,
+                        homeworkType =
+                            homeworkType,
+                        scoreText =
+                            scoreText,
+                        report =
+                            report,
+                        createdAtMillis =
+                            System.currentTimeMillis()
+                    )
+                )
+
+
+            if (queued) {
+
+                onFinished(true)
+                return@Thread
+            }
+        }
+
+
+        onFinished(false)
+
     }.start()
 }
 

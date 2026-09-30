@@ -1,4 +1,5 @@
 package com.example.myenglish.screens
+import androidx.compose.ui.platform.LocalContext
 
 import androidx.activity.compose.BackHandler
 import android.os.Handler
@@ -72,6 +73,7 @@ fun WrittenPracticeScreen(
     sentences: Array<WrittenHomeworkSentence>,
     back: () -> Unit
 ) {
+    val context = LocalContext.current
     val scroll = rememberScrollState()
     val focusManager = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
@@ -173,6 +175,8 @@ fun WrittenPracticeScreen(
         val report = buildReport()
 
         sendHomeworkReportToTeacher(
+            context = context,
+            queueOnFailure = true,
             studentName = studentName,
             lessonName = name,
             homeworkType = "Written practice",

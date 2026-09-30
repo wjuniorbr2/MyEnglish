@@ -234,6 +234,8 @@ fun PracticeScreen(
         setTop("Sending your practice adventure...", false)
 
         sendHomeworkReportToTeacher(
+            context = context,
+            queueOnFailure = true,
             studentName = studentName,
             lessonName = name,
             homeworkType = "Spoken practice",
