@@ -303,39 +303,95 @@ private class CorrectionVisualTransformation(
     private val correctText: String,
     private val includeOpenWord: Boolean
 ) : VisualTransformation {
-    override fun filter(text: AnnotatedString): TransformedText {
-        val rawText = text.text
-        val correctedWords = cleanAnswer(correctText).split(" ").filter { it.isNotEmpty() }
-        val ranges = completedWordRanges(rawText, includeOpenWord)
 
-        val annotated = buildAnnotatedString {
-            append(rawText)
+    override fun filter(
+        text: AnnotatedString
+    ): TransformedText {
 
-            var expectedCursor = 0
-            for (range in ranges) {
-                val studentParts = cleanAnswer(rawText.substring(range.first, range.last))
-                    .split(" ")
-                    .filter { it.isNotBlank() }
-                val endCursor = expectedCursor + studentParts.size
-                val matches = studentParts.isNotEmpty() &&
-                        endCursor <= correctedWords.size &&
-                        correctedWords.subList(expectedCursor, endCursor) == studentParts
+        val rawText =
+            text.text
 
-                if (studentParts.isNotEmpty() && !matches) {
-                    addStyle(
-                        style = SpanStyle(color = Color(0xFFC62828)),
-                        start = range.first,
-                        end = range.last
-                    )
+        val feedback =
+            com.example.myenglish.utils
+                .analyzeAnswerFeedback(
+                    rawText,
+                    correctText
+                )
+
+
+        /*
+         * Preserve the existing homework behavior:
+         *
+         * while the student is actively editing a word,
+         * that unfinished word does not immediately become red.
+         */
+        val completedRanges =
+            completedWordRanges(
+                rawText,
+                includeOpenWord
+            )
+
+        val checkedUntil =
+            completedRanges
+                .maxOfOrNull {
+                    it.last
                 }
+                ?: 0
 
-                expectedCursor += studentParts.size.coerceAtLeast(1)
+
+        val annotated =
+            buildAnnotatedString {
+
+                append(rawText)
+
+                feedback.spans
+                    .filter { span ->
+
+                        !span.correct &&
+                        span.endExclusive <=
+                            checkedUntil
+                    }
+                    .forEach { span ->
+
+                        val start =
+                            span.start
+                                .coerceIn(
+                                    0,
+                                    rawText.length
+                                )
+
+                        val end =
+                            span.endExclusive
+                                .coerceIn(
+                                    start,
+                                    rawText.length
+                                )
+
+                        if (start < end) {
+
+                            addStyle(
+                                style =
+                                    SpanStyle(
+                                        color =
+                                            Color(
+                                                0xFFC62828
+                                            )
+                                    ),
+                                start = start,
+                                end = end
+                            )
+                        }
+                    }
             }
-        }
 
-        return TransformedText(annotated, OffsetMapping.Identity)
+
+        return TransformedText(
+            annotated,
+            OffsetMapping.Identity
+        )
     }
 }
+
 
 private fun completedWordRanges(text: String, includeOpenWord: Boolean): List<IntRange> {
     val ranges = mutableListOf<IntRange>()

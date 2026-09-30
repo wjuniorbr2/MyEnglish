@@ -487,72 +487,91 @@ private fun listeningPracticeTokens(text: String): List<String> = text.trim().sp
 
 private fun listeningPracticeUnderlineToken(token: String): String = "____" + token.takeLastWhile { !it.isLetterOrDigit() }
 
-private fun listeningPracticeColoredAnswer(answer: String, expected: String, wrongColor: Color) = buildAnnotatedString {
-    val expectedWords = cleanAnswer(expected).split(" ").filter { it.isNotBlank() }
-    val ranges = listeningPracticeWordRanges(answer)
-    val studentWords = ranges.map { cleanAnswer(answer.substring(it.first, it.last)) }
-    val matchMap = listeningPracticeMatchingStudentToExpected(studentWords, expectedWords)
-    var expectedCursor = 0
+private fun listeningPracticeColoredAnswer(
+    answer: String,
+    expected: String,
+    wrongColor: Color
+) = buildAnnotatedString {
 
-    for (i in ranges.indices) {
-        val expectedIndex = matchMap[i]
-        if (expectedIndex != null && expectedIndex >= expectedCursor) {
-            while (expectedCursor < expectedIndex) {
-                appendListeningPracticeMissingUnderline(wrongColor)
-                expectedCursor++
-            }
+    val feedback =
+        com.example.myenglish.utils
+            .analyzeAnswerFeedback(
+                answer,
+                expected
+            )
+
+    var sourceCursor = 0
+
+    feedback.spans.forEach { span ->
+
+        repeat(span.missingBefore) {
+            appendListeningPracticeMissingUnderline(
+                wrongColor
+            )
         }
 
-        val start = length
-        append(answer.substring(ranges[i].first, ranges[i].last))
-        val end = length
-        if (studentWords[i].isNotBlank() && expectedIndex == null) {
-            addStyle(SpanStyle(color = wrongColor), start, end)
-            if (expectedCursor < expectedWords.size) expectedCursor++
+        if (sourceCursor < span.start) {
+            append(
+                answer.substring(
+                    sourceCursor,
+                    span.start
+                )
+            )
         }
-        append(" ")
-        if (expectedIndex != null && expectedIndex >= expectedCursor) expectedCursor = expectedIndex + 1
+
+        val styleStart = length
+
+        append(
+            answer.substring(
+                span.start,
+                span.endExclusive
+            )
+        )
+
+        if (!span.correct) {
+            addStyle(
+                SpanStyle(
+                    color = wrongColor
+                ),
+                styleStart,
+                length
+            )
+        }
+
+        sourceCursor =
+            span.endExclusive
     }
 
-    while (expectedCursor < expectedWords.size) {
-        appendListeningPracticeMissingUnderline(wrongColor)
-        expectedCursor++
+    if (sourceCursor < answer.length) {
+        append(
+            answer.substring(sourceCursor)
+        )
+    }
+
+    repeat(feedback.missingAfter) {
+        appendListeningPracticeMissingUnderline(
+            wrongColor
+        )
     }
 }
 
-private fun androidx.compose.ui.text.AnnotatedString.Builder.appendListeningPracticeMissingUnderline(color: Color) {
+
+private fun androidx.compose.ui.text.AnnotatedString.Builder
+    .appendListeningPracticeMissingUnderline(
+        color: Color
+    ) {
+
     val start = length
+
     append("____ ")
-    addStyle(SpanStyle(color = color, textDecoration = TextDecoration.Underline), start, length)
-}
 
-private fun listeningPracticeMatchingStudentToExpected(studentWords: List<String>, expectedWords: List<String>): Map<Int, Int> {
-    val result = mutableMapOf<Int, Int>()
-    val used = mutableSetOf<Int>()
-    for (i in studentWords.indices) {
-        var found = -1
-        for (j in expectedWords.indices) {
-            if (found == -1 && !used.contains(j) && studentWords[i] == expectedWords[j]) found = j
-        }
-        if (found != -1) {
-            result[i] = found
-            used.add(found)
-        }
-    }
-    return result
-}
-
-private fun listeningPracticeWordRanges(text: String): List<IntRange> {
-    val ranges = mutableListOf<IntRange>()
-    var start = -1
-    for (i in text.indices) {
-        val word = text[i].isLetterOrDigit() || text[i] == '\u2019' || text[i] == '\''
-        if (word && start == -1) start = i
-        if (!word && start != -1) {
-            ranges.add(IntRange(start, i))
-            start = -1
-        }
-    }
-    if (start != -1) ranges.add(IntRange(start, text.length))
-    return ranges
+    addStyle(
+        SpanStyle(
+            color = color,
+            textDecoration =
+                TextDecoration.Underline
+        ),
+        start,
+        length
+    )
 }

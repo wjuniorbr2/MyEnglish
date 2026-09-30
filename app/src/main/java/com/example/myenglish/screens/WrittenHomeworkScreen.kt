@@ -530,47 +530,66 @@ private fun WrittenHomeworkCard(
 private class WrittenCorrectionVisualTransformation(
     private val correctText: String
 ) : VisualTransformation {
-    override fun filter(text: AnnotatedString): TransformedText {
-        val rawText = text.text
-        val expectedWords = cleanAnswer(correctText)
-            .split(" ")
-            .filter { it.isNotBlank() }
-        val ranges = writtenWordRanges(rawText)
 
-        val annotated = buildAnnotatedString {
-            append(rawText)
-            var expectedCursor = 0
+    override fun filter(
+        text: AnnotatedString
+    ): TransformedText {
 
-            for (range in ranges) {
-                val studentParts = cleanAnswer(
-                    rawText.substring(range.first, range.last)
+        val rawText =
+            text.text
+
+        val feedback =
+            com.example.myenglish.utils
+                .analyzeAnswerFeedback(
+                    rawText,
+                    correctText
                 )
-                    .split(" ")
-                    .filter { it.isNotBlank() }
-                val endCursor = expectedCursor + studentParts.size
-                val matches =
-                    studentParts.isNotEmpty() &&
-                            endCursor <= expectedWords.size &&
-                            expectedWords.subList(
-                                expectedCursor,
-                                endCursor
-                            ) == studentParts
 
-                if (studentParts.isNotEmpty() && !matches) {
-                    addStyle(
-                        SpanStyle(color = writtenRed),
-                        range.first,
-                        range.last
-                    )
-                }
+        val annotated =
+            buildAnnotatedString {
 
-                expectedCursor += studentParts.size.coerceAtLeast(1)
+                append(rawText)
+
+                feedback.spans
+                    .filter {
+                        !it.correct
+                    }
+                    .forEach { span ->
+
+                        val start =
+                            span.start
+                                .coerceIn(
+                                    0,
+                                    rawText.length
+                                )
+
+                        val end =
+                            span.endExclusive
+                                .coerceIn(
+                                    start,
+                                    rawText.length
+                                )
+
+                        if (start < end) {
+                            addStyle(
+                                SpanStyle(
+                                    color =
+                                        writtenRed
+                                ),
+                                start,
+                                end
+                            )
+                        }
+                    }
             }
-        }
 
-        return TransformedText(annotated, OffsetMapping.Identity)
+        return TransformedText(
+            annotated,
+            OffsetMapping.Identity
+        )
     }
 }
+
 
 private fun selectedWrittenHintIndexes(state: String): Set<Int> {
     if (!state.startsWith("open:")) return emptySet()
