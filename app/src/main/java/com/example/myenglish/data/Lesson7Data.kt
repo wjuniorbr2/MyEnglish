@@ -510,3 +510,190 @@ private val lesson7WrittenPracticeSentences = arrayOf(
     "Eu não leio nenhum livro à noite." to
         "I don't read any books at night."
 )
+
+/*
+ * Additional PRACTICE-ONLY variants from the slash options
+ * in the Lesson 7 book.
+ *
+ * These do not increase Spoken/Written Homework length.
+ *
+ * Deliberately excluded:
+ * - 28 children: Lesson 7 has only taught numbers 1-20.
+ * - awkward substitutions that do not produce a clear sentence.
+ * - anything requiring grammar/vocabulary from a later lesson.
+ */
+object Lesson7PracticeExtraData {
+
+    val sentences = arrayOf(
+
+        SpokenHomeworkSentence(
+            "Eles jogam xadrez neste dia.",
+            "They play chess on this day."
+        ),
+
+        SpokenHomeworkSentence(
+            "Você vende sua casa?",
+            "Do you sell your house?"
+        ),
+
+        SpokenHomeworkSentence(
+            "Ele não vende nenhum vinho nesta loja.",
+            "He doesn't sell any wine in this store."
+        ),
+
+        SpokenHomeworkSentence(
+            "Ele não vende nenhum vinho na casa.",
+            "He doesn't sell any wine in the house."
+        ),
+
+        SpokenHomeworkSentence(
+            "Eu só durmo algumas manhãs.",
+            "I only sleep some mornings."
+        ),
+
+        SpokenHomeworkSentence(
+            "Onde ela joga?",
+            "Where does she play?"
+        ),
+
+        SpokenHomeworkSentence(
+            "Eles não vendem livros sobre história?",
+            "Don't they sell any books about history?"
+        ),
+
+        SpokenHomeworkSentence(
+            "Meu pai compra carros todos os dias.",
+            "My father buys cars every day."
+        ),
+
+        SpokenHomeworkSentence(
+            "Meu pai compra carros pequenos.",
+            "My father buys small cars."
+        ),
+
+        SpokenHomeworkSentence(
+            "Sua mãe joga futebol bem?",
+            "Does your mother play soccer well?"
+        ),
+
+        SpokenHomeworkSentence(
+            "Meu irmão e minha irmã preferem brincar.",
+            "My brother and sister prefer to play."
+        ),
+
+        SpokenHomeworkSentence(
+            "Quanto pop sua irmã bebe?",
+            "How much pop does your sister drink?"
+        ),
+
+        SpokenHomeworkSentence(
+            "Quanto soft drink sua irmã bebe?",
+            "How much soft drink does your sister drink?"
+        ),
+
+        SpokenHomeworkSentence(
+            "Quanto refrigerante sua filha bebe?",
+            "How much soda does your daughter drink?"
+        ),
+
+        SpokenHomeworkSentence(
+            "Ele bebe bastante refrigerante, mas só com gelo.",
+            "He drinks a lot of soda, but only with ice."
+        ),
+
+        SpokenHomeworkSentence(
+            "Ele não come nenhuma carne.",
+            "He doesn't eat any meat."
+        ),
+
+        SpokenHomeworkSentence(
+            "Meu professor ensina meus kids.",
+            "My teacher teaches my kids."
+        ),
+
+        SpokenHomeworkSentence(
+            "Nós temos alguns filhos.",
+            "We have some children."
+        ),
+
+        SpokenHomeworkSentence(
+            "Nós temos onze filhos.",
+            "We have eleven children."
+        ),
+
+        SpokenHomeworkSentence(
+            "Seu filho não joga futebol nos fins de semana?",
+            "Doesn't your son play soccer on weekends?"
+        ),
+
+        SpokenHomeworkSentence(
+            "Eu trabalho com meu irmão.",
+            "I work with my brother."
+        ),
+
+        SpokenHomeworkSentence(
+            "Eu trabalho com minha irmã.",
+            "I work with my sister."
+        ),
+
+        SpokenHomeworkSentence(
+            "Eu trabalho com alguns amigos.",
+            "I work with some friends."
+        ),
+
+        SpokenHomeworkSentence(
+            "Sua irmã não lê livros felizes.",
+            "Your sister doesn't read happy books."
+        ),
+
+        SpokenHomeworkSentence(
+            "Sua irmã não vende livros tristes.",
+            "Your sister doesn't sell sad books."
+        ),
+
+        SpokenHomeworkSentence(
+            "Como você vende aquela coisa?",
+            "How do you sell that thing?"
+        ),
+
+        SpokenHomeworkSentence(
+            "Como você vende esta coisa?",
+            "How do you sell this thing?"
+        ),
+
+        SpokenHomeworkSentence(
+            "Ele bebe um pouco de refrigerante.",
+            "He drinks some soda."
+        ),
+
+        SpokenHomeworkSentence(
+            "Meus amigos querem falar chinês.",
+            "My friends want to speak Chinese."
+        ),
+
+        /*
+         * The source uses "alguns amigos" in a negative question.
+         * Lesson 7 explicitly teaches ANY in negatives/questions,
+         * so the app uses the consistent form.
+         */
+        SpokenHomeworkSentence(
+            "Você não estuda inglês com amigos?",
+            "Don't you study English with any friends?"
+        ),
+
+        SpokenHomeworkSentence(
+            "Meus amigos estudam à noite.",
+            "My friends study at night."
+        ),
+
+        SpokenHomeworkSentence(
+            "Ele não aprende chinês lá.",
+            "He doesn't learn Chinese there."
+        ),
+
+        SpokenHomeworkSentence(
+            "Ele não aprende chinês na igreja.",
+            "He doesn't learn Chinese in the church."
+        )
+    )
+}

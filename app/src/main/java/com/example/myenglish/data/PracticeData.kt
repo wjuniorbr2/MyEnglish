@@ -10,7 +10,11 @@ object PracticeData {
             "Lesson 4" -> mergePractice(Lesson4SpokenData.sentences, Lesson4WrittenData.sentences)
             "Lesson 5" -> mergePractice(Lesson5SpokenData.sentences, Lesson5WrittenData.sentences)
             "Lesson 6" -> mergePractice(Lesson6SpokenData.sentences, Lesson6WrittenData.sentences)
-            "Lesson 7" -> mergePractice(Lesson7SpokenData.sentences, Lesson7WrittenData.sentences)
+            "Lesson 7" -> mergePractice(
+                Lesson7SpokenData.sentences,
+                Lesson7WrittenData.sentences,
+                Lesson7PracticeExtraData.sentences
+            )
             "Lesson 8" -> mergePractice(Lesson8SpokenData.sentences, Lesson8WrittenData.sentences)
             "Lesson 9" -> mergePractice(Lesson9SpokenData.sentences, Lesson9WrittenData.sentences)
             "Lesson 10" -> mergePractice(Lesson10SpokenData.sentences, Lesson10WrittenData.sentences)
@@ -44,8 +48,10 @@ object PracticeData {
                 Lesson6SpokenData.sentences to Lesson6WrittenData.sentences
             )
 
-            "Lesson 7" -> mergeWrittenPractice(
-                Lesson7SpokenData.sentences to Lesson7WrittenData.sentences
+            "Lesson 7" -> mergeWrittenPracticeWithExtras(
+                Lesson7SpokenData.sentences,
+                Lesson7WrittenData.sentences,
+                Lesson7PracticeExtraData.sentences
             )
 
             "Lesson 8" -> mergeWrittenPractice(
@@ -85,7 +91,8 @@ object PracticeData {
 
     private fun mergePractice(
         spoken: Array<SpokenHomeworkSentence>,
-        written: Array<WrittenHomeworkSentence>
+        written: Array<WrittenHomeworkSentence>,
+        extras: Array<SpokenHomeworkSentence> = emptyArray()
     ): Array<SpokenHomeworkSentence> {
 
         val list = mutableListOf<SpokenHomeworkSentence>()
@@ -111,6 +118,72 @@ object PracticeData {
         written.forEach {
             add(it.portuguese, it.english)
         }
+
+        extras.forEach {
+            add(it.portuguese, it.english)
+        }
+
+        return list.toTypedArray()
+    }
+
+    private fun mergeWrittenPracticeWithExtras(
+        spoken: Array<SpokenHomeworkSentence>,
+        written: Array<WrittenHomeworkSentence>,
+        extras: Array<SpokenHomeworkSentence>
+    ): Array<WrittenHomeworkSentence> {
+
+        val list =
+            mutableListOf<WrittenHomeworkSentence>()
+
+        val seen =
+            mutableSetOf<String>()
+
+
+        fun add(
+            portuguese: String,
+            english: String
+        ) {
+
+            val key =
+                english
+                    .lowercase()
+                    .trim()
+
+            if (
+                !containsEarlyVerbToBe(english) &&
+                seen.add(key)
+            ) {
+                list.add(
+                    WrittenHomeworkSentence(
+                        portuguese,
+                        english
+                    )
+                )
+            }
+        }
+
+
+        spoken.forEach {
+            add(
+                it.portuguese,
+                it.english
+            )
+        }
+
+        written.forEach {
+            add(
+                it.portuguese,
+                it.english
+            )
+        }
+
+        extras.forEach {
+            add(
+                it.portuguese,
+                it.english
+            )
+        }
+
 
         return list.toTypedArray()
     }
