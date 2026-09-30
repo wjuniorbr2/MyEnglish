@@ -149,6 +149,20 @@ fun AppRoot() {
         resetAttempt(HomeworkData.sentencesForLesson("Lesson 1").size)
     }
 
+    // Retry Practice reports saved while offline.
+    LaunchedEffect(screen) {
+
+        if (
+            screen == "home" ||
+            screen == "practiceMenu"
+        ) {
+
+            retryPendingPracticeReports(
+                context.applicationContext
+            )
+        }
+    }
+
     fun listeningDoneKey(
         lessonName: String,
         listeningNumber: Int = 1
