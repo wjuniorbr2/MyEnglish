@@ -43,7 +43,7 @@ import com.example.myenglish.components.addListeningHintIndex
 import com.example.myenglish.components.openListeningHintState
 import com.example.myenglish.components.selectedListeningHintCount
 import com.example.myenglish.data.HomeworkSentence
-import com.example.myenglish.sendHomeworkReportToTeacher
+import com.example.myenglish.saveActivityCompletion
 import com.example.myenglish.utils.currentDateTimeText
 import com.example.myenglish.utils.hideKeyboardOnBackgroundTap
 import com.example.myenglish.utils.isCorrectAnswer
@@ -52,6 +52,7 @@ import com.example.myenglish.utils.isCorrectAnswer
 fun Homework(
     name: String,
     studentName: String,
+    studentIdentity: String,
     sentences: Array<HomeworkSentence>,
     audioResId: Int,
     answers: MutableList<String>,
@@ -73,6 +74,7 @@ fun Homework(
     val focusManager = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
     val scroll = rememberScrollState()
+    var saving by remember { mutableStateOf(false) }
     val handler = remember { Handler(Looper.getMainLooper()) }
     val focus = remember(sentences.size) {
         Array(sentences.size) { FocusRequester() }
@@ -231,6 +233,7 @@ fun Homework(
     }
 
     fun submitCorrections() {
+        if (saving) return
         stopAudio()
         focusManager.clearFocus()
 
@@ -253,28 +256,28 @@ fun Homework(
         }
 
         val finalReport = buildReport(score)
-        setMsg("Delivering your masterpiece...")
+        saving = true
+        setMsg("Saving your homework...")
         setReport(finalReport)
 
-        sendHomeworkReportToTeacher(
+        saveActivityCompletion(
             context = context,
-            queueOnFailure = true,
             studentName = studentName,
+            studentIdentity = studentIdentity,
             lessonName = name,
             homeworkType = "Listening homework",
             scoreText = "$score / ${sentences.size}",
             report = finalReport
-        ) { success ->
-            Handler(Looper.getMainLooper()).post {
-                if (success) {
-                    setStep(2)
-                    done()
-                    setMsg(
-                        "Boom! Your masterpiece has been sent to your teacher."
-                    )
-                } else {
-                    setMsg("Failed to send report. Please try again.")
-                }
+        ) { saved ->
+            saving = false
+            if (saved) {
+                setStep(2)
+                done()
+                setMsg(
+                    "Homework saved. It will sync automatically."
+                )
+            } else {
+                setMsg("Could not save this activity. Please try again.")
             }
         }
 

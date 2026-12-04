@@ -3,7 +3,6 @@ package com.example.myenglish.screens
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Handler
-import android.os.Looper
 import android.speech.tts.TextToSpeech
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -53,7 +52,7 @@ import com.example.myenglish.R
 import com.example.myenglish.components.ArtButton
 import com.example.myenglish.components.Header
 import com.example.myenglish.data.SpokenHomeworkSentence
-import com.example.myenglish.sendHomeworkReportToTeacher
+import com.example.myenglish.saveActivityCompletion
 import com.example.myenglish.utils.cleanAnswer
 import com.example.myenglish.utils.currentDateTimeText
 import com.example.myenglish.utils.isCorrectAnswer
@@ -80,6 +79,7 @@ private data class PracticeResult(
 fun PracticeScreen(
     name: String,
     studentName: String,
+    studentIdentity: String,
     sentences: Array<SpokenHomeworkSentence>,
     back: () -> Unit
 ) {
@@ -231,25 +231,23 @@ fun PracticeScreen(
         sending = true
         val finalCorrect = results.count { it.finalCorrect }
         val report = buildReport()
-        setTop("Sending your practice adventure...", false)
+        setTop("Saving your practice...", false)
 
-        sendHomeworkReportToTeacher(
+        saveActivityCompletion(
             context = context,
-            queueOnFailure = true,
             studentName = studentName,
+            studentIdentity = studentIdentity,
             lessonName = name,
             homeworkType = "Spoken practice",
             scoreText = "$finalCorrect / ${results.size}",
             report = report
-        ) { success ->
-            Handler(Looper.getMainLooper()).post {
-                sending = false
-                if (success) {
-                    setTop("Practice report sent. The teacher has received your microphone saga.", false)
-                    back()
-                } else {
-                    setTop("Failed to send practice report. Try again when the internet goblin behaves.", true)
-                }
+        ) { saved ->
+            sending = false
+            if (saved) {
+                setTop("Practice saved.", false)
+                back()
+            } else {
+                setTop("Could not save this activity. Please try again.", true)
             }
         }
     }
@@ -358,7 +356,7 @@ fun PracticeScreen(
         Spacer(Modifier.height(8.dp))
 
         ArtButton(
-            text = if (sending) "Sending..." else "Back",
+            text = if (sending) "Saving..." else "Back",
             onClick = { finishPractice() },
             modifier = Modifier.fillMaxWidth(0.45f),
             backgroundResId = R.drawable.redbutton,

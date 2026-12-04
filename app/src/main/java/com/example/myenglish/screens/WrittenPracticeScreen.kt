@@ -3,7 +3,6 @@ import androidx.compose.ui.platform.LocalContext
 
 import androidx.activity.compose.BackHandler
 import android.os.Handler
-import android.os.Looper
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -48,7 +47,7 @@ import com.example.myenglish.R
 import com.example.myenglish.components.ArtButton
 import com.example.myenglish.components.Header
 import com.example.myenglish.data.WrittenHomeworkSentence
-import com.example.myenglish.sendHomeworkReportToTeacher
+import com.example.myenglish.saveActivityCompletion
 import com.example.myenglish.utils.cleanAnswer
 import com.example.myenglish.utils.currentDateTimeText
 import com.example.myenglish.utils.hideKeyboardOnBackgroundTap
@@ -70,6 +69,7 @@ private data class WrittenPracticeResult(
 fun WrittenPracticeScreen(
     name: String,
     studentName: String,
+    studentIdentity: String,
     sentences: Array<WrittenHomeworkSentence>,
     back: () -> Unit
 ) {
@@ -169,28 +169,26 @@ fun WrittenPracticeScreen(
         }
 
         sending = true
-        msg = "Sending your written practice..."
+        msg = "Saving your written practice..."
         msgError = false
         val correct = results.count { it.correct }
         val report = buildReport()
 
-        sendHomeworkReportToTeacher(
+        saveActivityCompletion(
             context = context,
-            queueOnFailure = true,
             studentName = studentName,
+            studentIdentity = studentIdentity,
             lessonName = name,
             homeworkType = "Written practice",
             scoreText = "$correct / ${results.size}",
             report = report
-        ) { success ->
-            Handler(Looper.getMainLooper()).post {
-                sending = false
-                if (success) {
-                    back()
-                } else {
-                    msg = "Failed to send practice report. Please try again."
-                    msgError = true
-                }
+        ) { saved ->
+            sending = false
+            if (saved) {
+                back()
+            } else {
+                msg = "Could not save this activity. Please try again."
+                msgError = true
             }
         }
     }
@@ -254,7 +252,7 @@ fun WrittenPracticeScreen(
         Spacer(Modifier.height(8.dp))
 
         ArtButton(
-            text = if (sending) "Sending..." else "Back",
+            text = if (sending) "Saving..." else "Back",
             onClick = { finishPractice() },
             modifier = Modifier.fillMaxWidth(0.45f),
             backgroundResId = R.drawable.redbutton,

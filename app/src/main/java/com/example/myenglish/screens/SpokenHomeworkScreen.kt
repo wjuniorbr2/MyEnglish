@@ -2,8 +2,6 @@ package com.example.myenglish.screens
 
 import android.Manifest
 import android.content.pm.PackageManager
-import android.os.Handler
-import android.os.Looper
 import android.speech.tts.TextToSpeech
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -60,7 +58,7 @@ import com.example.myenglish.R
 import com.example.myenglish.components.ArtButton
 import com.example.myenglish.components.Header
 import com.example.myenglish.data.SpokenHomeworkSentence
-import com.example.myenglish.sendHomeworkReportToTeacher
+import com.example.myenglish.saveActivityCompletion
 import com.example.myenglish.utils.cleanAnswer
 import com.example.myenglish.utils.currentDateTimeText
 import com.example.myenglish.utils.rememberInAppSpeechRecognizer
@@ -105,6 +103,7 @@ private val spokenHintButtons = arrayOf(
 fun SpokenHomework(
     name: String,
     studentName: String,
+    studentIdentity: String,
     sentences: Array<SpokenHomeworkSentence>,
     done: () -> Unit,
     back: () -> Unit
@@ -342,28 +341,26 @@ fun SpokenHomework(
         scrollTopRequest++
         val finalReport = buildReport()
 
-        sendHomeworkReportToTeacher(
+        saveActivityCompletion(
             context = context,
-            queueOnFailure = true,
             studentName = studentName,
+            studentIdentity = studentIdentity,
             lessonName = name,
             homeworkType = "Spoken homework",
             scoreText = "${sentences.size} / ${sentences.size}",
             report = finalReport
-        ) { success ->
-            Handler(Looper.getMainLooper()).post {
-                sending = false
-                if (success) {
-                    submitted = true
-                    setTopMessage("Boom! Your spoken masterpiece reached your teacher.", false)
-                    clearProgress()
-                    done()
-                    scrollTopRequest++
-                } else {
-                    setTopMessage("Failed to send report. Please try again when the internet goblin behaves.", true)
-                    saveProgress()
-                    scrollTopRequest++
-                }
+        ) { saved ->
+            sending = false
+            if (saved) {
+                submitted = true
+                setTopMessage("Homework saved. It will sync automatically.", false)
+                clearProgress()
+                done()
+                scrollTopRequest++
+            } else {
+                setTopMessage("Could not save this activity. Please try again.", true)
+                saveProgress()
+                scrollTopRequest++
             }
         }
     }

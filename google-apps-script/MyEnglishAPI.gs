@@ -1,4 +1,3 @@
-const MY_ENGLISH_SPREADSHEET_ID = "1smP3D6WXZKk6X8_MEfSBbp03r4hE8oKu4tobeo5tfKw";
 const MY_ENGLISH_GENERAL_SHEET = "General";
 const MY_ENGLISH_BUG_REPORT_SHEET = "Bug Reports";
 
@@ -16,14 +15,15 @@ const MY_ENGLISH_PRACTICE_FIRST_COLUMN =
 const MY_ENGLISH_SUMMARY_TOTAL_COLUMNS =
   MY_ENGLISH_PRACTICE_FIRST_COLUMN + MY_ENGLISH_PRACTICE_SLOTS - 1;
 
-const MY_ENGLISH_SUMMARY_STUDENTS = [
-  { displayName: "Vinícius", firstNameKey: "vinicius" },
-  { displayName: "Ayla", firstNameKey: "ayla" },
-  { displayName: "Yuri", firstNameKey: "yuri" },
-  { displayName: "Kalil", firstNameKey: "kalil" },
-  { displayName: "Beatriz D.", firstNameKey: "beatriz" },
-  { displayName: "Junior", firstNameKey: "junior" }
-];
+function summaryStudents_() {
+  const names = JSON.parse(PropertiesService.getScriptProperties().getProperty("SUMMARY_STUDENTS") || "[]");
+  if (!Array.isArray(names) || !names.length || names.some(name => typeof name !== "string" || !name.trim())) {
+    throw new Error("Configure SUMMARY_STUDENTS in Script Properties");
+  }
+  const keys = names.map(name => normalizeSummaryText_(name).split(" ")[0]);
+  if (new Set(keys).size !== keys.length) throw new Error("Summary roster needs distinct first names");
+  return names;
+}
 
 const MY_ENGLISH_SUMMARY_TYPES = {
   "written homework": {
@@ -67,45 +67,54 @@ function doPost(e) {
     locked = true;
 
     const data = readMyEnglishRequest_(e);
-    const submittedAt = new Date();
     const type = normalizeSummaryText_(data.homeworkType);
-    const reportType = normalizeSummaryText_(data.reportType);
-    const isBug = type.includes("bug") || reportType.includes("bug");
-
-    if (isBug) {
-      appendBugReport_(data, submittedAt);
+    if (type === "bug report" || normalizeSummaryText_(data.reportType) === "bug report") {
+      appendBugReport_(data, new Date());
     } else {
-      appendDetailedStudentReport_(data, submittedAt);
-
-      try {
-        updateWeeklyGeneralSummary_(
-          data.studentName,
-          data.lessonName,
-          data.homeworkType,
-          submittedAt,
-          data.scoreText,
-          data.report
-        );
-      } catch (summaryError) {
-        console.error("Weekly summary error: " + summaryError.stack);
+      if (!Object.prototype.hasOwnProperty.call(MY_ENGLISH_SUMMARY_TYPES, type) ||
+          !/\d+/.test(data.lessonName) || !data.studentName || data.report.length > 49000) {
+        throw new Error("Invalid activity report");
       }
+
+      const completedAt = completionDate_(data);
+      appendDetailedStudentReport_(data, completedAt);
+      SpreadsheetApp.flush();
+      updateWeeklyGeneralSummary_(data, completedAt);
     }
 
-    return jsonResponse_({ status: "success" });
+    SpreadsheetApp.flush();
+    return jsonResponse_({ status: "success", submissionId: data.submissionId });
   } catch (error) {
-    return jsonResponse_({
-      status: "error",
-      message: error && error.message ? error.message : String(error)
-    });
+    if (locked) {
+      try {
+        SpreadsheetApp.flush();
+      } catch (flushError) {
+        console.error(flushError.stack || String(flushError));
+      }
+    }
+    console.error(error.stack || String(error));
+    return jsonResponse_({ status: "error", message: "Report could not be recorded" });
   } finally {
     if (locked) lock.releaseLock();
   }
 }
 
+function completionDate_(data) {
+  // Earlier releases did not send a completion timestamp.
+  if (!data.completedAtMillis) return new Date();
+  const millis = Number(data.completedAtMillis);
+  if (!data.submissionId || !/^\d{1,15}$/.test(data.completedAtMillis) ||
+      millis <= 0 || millis > Date.now() + 86400000) {
+    throw new Error("Invalid completion timestamp");
+  }
+  return new Date(millis);
+}
+
 function doGet() {
   return jsonResponse_({
     status: "success",
-    service: "MyEnglish report API"
+    service: "MyEnglish report API",
+    protocolVersion: 2
   });
 }
 
@@ -128,7 +137,13 @@ function readMyEnglishRequest_(e) {
     });
   }
 
+  const submissionId = String(data.submissionId || "");
+  if (submissionId && !/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(submissionId)) {
+    throw new Error("Invalid submission ID");
+  }
   return {
+    submissionId,
+    completedAtMillis: String(data.completedAtMillis || ""),
     studentName: String(data.studentName || "Unknown Student").trim(),
     lessonName: String(data.lessonName || "").trim(),
     homeworkType: String(
@@ -149,7 +164,9 @@ function jsonResponse_(value) {
 }
 
 function spreadsheet_() {
-  return SpreadsheetApp.openById(MY_ENGLISH_SPREADSHEET_ID);
+  const id = PropertiesService.getScriptProperties().getProperty("SPREADSHEET_ID");
+  if (!id) throw new Error("Configure SPREADSHEET_ID in Script Properties");
+  return SpreadsheetApp.openById(id);
 }
 
 function parseScore_(text) {
@@ -222,6 +239,10 @@ function safeSheetName_(name) {
 function studentSheet_(studentName) {
   const book = spreadsheet_();
   const name = safeSheetName_(studentName);
+  if ([MY_ENGLISH_GENERAL_SHEET, MY_ENGLISH_BUG_REPORT_SHEET]
+      .some(reserved => reserved.toLowerCase() === name.toLowerCase())) {
+    throw new Error("Student name conflicts with a reserved sheet");
+  }
   let sheet = book.getSheetByName(name);
 
   if (!sheet) sheet = book.insertSheet(name);
@@ -270,28 +291,49 @@ function ensureStudentHeaders_(sheet) {
   sheet.setFrozenRows(1);
 }
 
-function appendDetailedStudentReport_(data, submittedAt) {
+function sheetText_(value) {
+  return String(value).startsWith("=") ? "'" + value : value;
+}
+
+function appendDetailedStudentReport_(data, completedAt) {
   const sheet = studentSheet_(data.studentName);
-  const score = parseScore_(data.scoreText);
+  const lastColumn = sheet.getLastColumn();
+  const headers = sheet.getRange(1, 1, 1, lastColumn).getDisplayValues()[0];
+  let idColumn = headers.indexOf("Submission ID") + 1;
+  if (!idColumn) {
+    idColumn = lastColumn + 1;
+    if (idColumn > sheet.getMaxColumns()) sheet.insertColumnAfter(lastColumn);
+    sheet.getRange(1, idColumn).setValue("Submission ID");
+  }
+  if (idColumn <= 8) throw new Error("Submission ID column conflicts with report fields");
 
-  sheet.appendRow([
-    submittedAt,
-    data.lessonName,
-    data.homeworkType,
-    score.correct,
-    score.total,
-    totalHints_(data.report),
-    data.report,
-    totalPlays_(data.report, data.homeworkType)
-  ]);
+  const lastRow = sheet.getLastRow();
+  const existing = data.submissionId && lastRow > 1
+    ? sheet.getRange(2, idColumn, lastRow - 1, 1).createTextFinder(data.submissionId)
+        .matchEntireCell(true).findNext()
+    : null;
+  const row = existing ? existing.getRow() : lastRow + 1;
 
-  const row = sheet.getLastRow();
+  if (!existing) {
+    const score = parseScore_(data.scoreText);
+    const values = [
+      completedAt, sheetText_(data.lessonName), sheetText_(data.homeworkType),
+      score.correct, score.total, totalHints_(data.report), sheetText_(data.report),
+      totalPlays_(data.report, data.homeworkType)
+    ];
+    while (values.length < idColumn) values.push("");
+    values[idColumn - 1] = data.submissionId;
+    if (row > sheet.getMaxRows()) sheet.insertRowAfter(lastRow);
+    sheet.getRange(row, 1, 1, values.length).setValues([values]);
+  }
 
   sheet.getRange(row, 1).setNumberFormat("yyyy-mm-dd hh:mm:ss");
   sheet.getRange(row, 7).setWrap(true);
-  sheet.autoResizeColumns(1, 6);
-  sheet.setColumnWidth(7, 560);
-  sheet.setColumnWidth(8, 110);
+  if (lastRow === 1) {
+    sheet.autoResizeColumns(1, 6);
+    sheet.setColumnWidth(7, 560);
+    sheet.setColumnWidth(8, 110);
+  }
 }
 
 function appendBugReport_(data, submittedAt) {
@@ -319,11 +361,11 @@ function appendBugReport_(data, submittedAt) {
 
   sheet.appendRow([
     submittedAt,
-    data.studentName,
-    data.lessonName,
-    data.currentScreen,
+    sheetText_(data.studentName),
+    sheetText_(data.lessonName),
+    sheetText_(data.currentScreen),
     "Bug report",
-    data.bugText
+    sheetText_(data.bugText)
   ]);
 
   const row = sheet.getLastRow();
@@ -341,18 +383,6 @@ function normalizeSummaryText_(value) {
     .replace(/[^a-z0-9]+/g, " ")
     .trim()
     .replace(/\s+/g, " ");
-}
-
-function summaryStudentIndex_(studentName) {
-  const first = normalizeSummaryText_(studentName).split(" ")[0] || "";
-
-  for (let i = 0; i < MY_ENGLISH_SUMMARY_STUDENTS.length; i++) {
-    if (MY_ENGLISH_SUMMARY_STUDENTS[i].firstNameKey === first) {
-      return i;
-    }
-  }
-
-  return -1;
 }
 
 function summaryWeek_(date, timeZone) {
@@ -405,158 +435,74 @@ function generalSheet_(book) {
   return sheet;
 }
 
-function weekBlockRow_(sheet, week) {
+function weekBlocks_(sheet) {
   const lastRow = sheet.getLastRow();
-  const expected = "myenglish-week:" + week.key;
+  if (!lastRow) return [];
+  return sheet.getRange(1, 1, lastRow, 1).getNotes().flatMap(function(notes, index) {
+    const match = notes[0].match(/^myenglish-week:(\d{4}-\d{2}-\d{2})$/);
+    return match ? [{ key: match[1], row: index + 1 }] : [];
+  });
+}
 
-  if (lastRow > 0) {
-    const notes = sheet.getRange(1, 1, lastRow, 1).getNotes();
-
-    for (let i = 0; i < notes.length; i++) {
-      if (notes[i][0] === expected) return i + 1;
+// Run from the Apps Script editor, first on a copy of the workbook.
+function reorderGeneralWeeks() {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    const sheet = spreadsheet_().getSheetByName(MY_ENGLISH_GENERAL_SHEET);
+    if (!sheet) return;
+    const height = summaryStudents_().length + 3;
+    const blocks = weekBlocks_(sheet);
+    if (blocks.length < 2) return;
+    if (new Set(blocks.map(block => block.key)).size !== blocks.length ||
+        blocks.some((block, index) =>
+          (index > 0 && block.row !== blocks[index - 1].row + height) ||
+          block.row + height - 1 > sheet.getMaxRows() ||
+          !sheet.getRange(block.row + height - 1, 1, 1, sheet.getLastColumn()).isBlank()
+        )) {
+      throw new Error("General has an unexpected weekly layout; inspect before reordering");
     }
-  }
 
-  const row = lastRow === 0 ? 1 : lastRow + 2;
-  sheet.getRange(row, 1).setNote(expected);
+    const sorted = [...blocks].sort((a, b) => b.key.localeCompare(a.key));
+    sorted.forEach(function(block, index) {
+      const destination = blocks[0].row + index * height;
+      const current = weekBlocks_(sheet).find(candidate => candidate.key === block.key).row;
+      if (current !== destination) {
+        sheet.moveRows(sheet.getRange(current, 1, height, 1), destination);
+        SpreadsheetApp.flush();
+      }
+    });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function weekBlockRow_(sheet, week, students) {
+  const blocks = weekBlocks_(sheet);
+  const existing = blocks.find(block => block.key === week.key);
+  if (existing) return existing.row;
+
+  const height = students.length + 3;
+  const older = blocks.find(block => block.key < week.key);
+  const row = older ? older.row
+    : blocks.length ? blocks[blocks.length - 1].row + height
+    : sheet.getLastRow() ? sheet.getLastRow() + 2 : 1;
+
+  if (row <= sheet.getMaxRows()) {
+    sheet.insertRowsBefore(row, height);
+  } else {
+    sheet.insertRowsAfter(sheet.getMaxRows(), row + height - 1 - sheet.getMaxRows());
+  }
+  sheet.getRange(row + 1, 1).setNote("myenglish-building-week:" + week.key);
+  sheet.getRange(row, 1).setValue(week.title).setNote("myenglish-week:" + week.key);
   return row;
 }
 
-function summaryOnlyNote_(note) {
-  let text = String(note || "").trim();
-
-  if (
-    text.startsWith("myenglish-events:") ||
-    text.startsWith("myenglish-practice-event:")
-  ) {
-    const parts = text.split(/\n\s*\n/);
-    parts.shift();
-    text = parts.join("\n\n").trim();
+function ensureWeekLayout_(sheet, titleRow, week, students) {
+  const columns = sheet.getMaxColumns();
+  if (columns < MY_ENGLISH_SUMMARY_TOTAL_COLUMNS) {
+    sheet.insertColumnsAfter(columns, MY_ENGLISH_SUMMARY_TOTAL_COLUMNS - columns);
   }
-
-  const lines = text.split(/\r?\n/);
-  const summary = [];
-  let collecting = false;
-
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i];
-
-    if (!collecting && /^Student:\s*/i.test(line)) {
-      collecting = true;
-    }
-
-    if (!collecting) continue;
-
-    if (
-      /^(?:FULL ACTIVITY REPORT|PER-PHRASE DETAILS)\s*$/i.test(line)
-    ) {
-      break;
-    }
-
-    summary.push(line);
-
-    if (/^Report received:\s*/i.test(line)) {
-      break;
-    }
-  }
-
-  return summary.join("\n").trim();
-}
-
-function migrateLegacyWeekLayout_(sheet, titleRow) {
-  const headerRow = titleRow + 1;
-
-  if (sheet.getRange(headerRow, 1).getNote() === MY_ENGLISH_LAYOUT_NOTE) {
-    return;
-  }
-
-  const startRow = titleRow + 2;
-  const studentCount = MY_ENGLISH_SUMMARY_STUDENTS.length;
-  const legacyWritten = [];
-  const legacyListening = [];
-  const legacySpoken = [];
-  const legacyPractices = [];
-
-  for (let offset = 0; offset < studentCount; offset++) {
-    const row = startRow + offset;
-
-    legacyWritten.push(sheet.getRange(row, 2));
-    legacyListening.push(sheet.getRange(row, 3));
-    legacySpoken.push(sheet.getRange(row, 4));
-
-    const practiceRow = [];
-    for (let slot = 0; slot < 20; slot++) {
-      practiceRow.push(sheet.getRange(row, 5 + slot));
-    }
-    legacyPractices.push(practiceRow);
-  }
-
-  const snapshots = function(cells) {
-    return cells.map(function(cell) {
-      return {
-        text: cell.getDisplayValue(),
-        richText: cell.getRichTextValue(),
-        note: summaryOnlyNote_(cell.getNote())
-      };
-    });
-  };
-
-  const writtenSnapshots = snapshots(legacyWritten);
-  const listeningSnapshots = snapshots(legacyListening);
-  const spokenSnapshots = snapshots(legacySpoken);
-  const practiceSnapshots = legacyPractices.map(snapshots);
-
-  sheet.getRange(
-    startRow,
-    2,
-    studentCount,
-    MY_ENGLISH_SUMMARY_TOTAL_COLUMNS - 1
-  ).clearContent().clearNote();
-
-  const restore = function(snapshot, targetCell) {
-    if (!String(snapshot.text || "").trim()) return;
-
-    if (snapshot.richText) {
-      targetCell.setRichTextValue(snapshot.richText);
-    } else {
-      targetCell.setValue(snapshot.text);
-    }
-
-    targetCell.setNote(snapshot.note || "");
-  };
-
-  for (let offset = 0; offset < studentCount; offset++) {
-    const row = startRow + offset;
-
-    restore(
-      writtenSnapshots[offset],
-      sheet.getRange(row, MY_ENGLISH_WRITTEN_FIRST_COLUMN)
-    );
-    restore(
-      listeningSnapshots[offset],
-      sheet.getRange(row, MY_ENGLISH_LISTENING_FIRST_COLUMN)
-    );
-    restore(
-      spokenSnapshots[offset],
-      sheet.getRange(row, MY_ENGLISH_SPOKEN_FIRST_COLUMN)
-    );
-
-    for (let slot = 0; slot < MY_ENGLISH_PRACTICE_SLOTS; slot++) {
-      restore(
-        practiceSnapshots[offset][slot],
-        sheet.getRange(
-          row,
-          MY_ENGLISH_PRACTICE_FIRST_COLUMN + slot
-        )
-      );
-    }
-  }
-
-  sheet.getRange(headerRow, 1).setNote(MY_ENGLISH_LAYOUT_NOTE);
-}
-
-function ensureWeekLayout_(sheet, titleRow, week) {
-  migrateLegacyWeekLayout_(sheet, titleRow);
 
   const title = sheet.getRange(
     titleRow,
@@ -630,14 +576,13 @@ function ensureWeekLayout_(sheet, titleRow, week) {
     .setWrap(true)
     .setBackground("#D9EAF7");
 
-  sheet.getRange(headerRow, 1).setNote(MY_ENGLISH_LAYOUT_NOTE);
   sheet.setRowHeight(headerRow, 38);
 
   const startRow = titleRow + 2;
   const body = sheet.getRange(
     startRow,
     1,
-    MY_ENGLISH_SUMMARY_STUDENTS.length,
+    students.length,
     MY_ENGLISH_SUMMARY_TOTAL_COLUMNS
   );
 
@@ -655,11 +600,11 @@ function ensureWeekLayout_(sheet, titleRow, week) {
       SpreadsheetApp.BorderStyle.SOLID
     );
 
-  MY_ENGLISH_SUMMARY_STUDENTS.forEach(function(student, index) {
+  students.forEach(function(student, index) {
     const row = startRow + index;
 
     sheet.getRange(row, 1)
-      .setValue(student.displayName)
+      .setValue(sheetText_(student))
       .setFontWeight("bold");
 
     sheet.setRowHeight(row, 40);
@@ -674,56 +619,43 @@ function ensureWeekLayout_(sheet, titleRow, week) {
   ) {
     sheet.setColumnWidth(column, 38);
   }
+  sheet.getRange(headerRow, 1).setNote(MY_ENGLISH_LAYOUT_NOTE);
 }
 
-function updateWeeklyGeneralSummary_(
-  studentName,
-  lessonName,
-  homeworkType,
-  submittedAt,
-  scoreText,
-  report
-) {
-  const type = normalizeSummaryText_(homeworkType);
-  const config = MY_ENGLISH_SUMMARY_TYPES[type];
-  const studentIndex = summaryStudentIndex_(studentName);
-  const lessonMatch = String(lessonName || "").match(/\d+/);
+function updateWeeklyGeneralSummary_(data, completedAt) {
+  const students = summaryStudents_();
+  const type = normalizeSummaryText_(data.homeworkType);
+  const studentKey = normalizeSummaryText_(data.studentName).split(" ")[0];
+  if (!students.some(name => normalizeSummaryText_(name).split(" ")[0] === studentKey)) return;
 
-  if (!config || studentIndex < 0 || !lessonMatch) return;
-
-  const lesson = Number(lessonMatch[0]);
-  if (!lesson) return;
-
+  const lesson = Number(data.lessonName.match(/\d+/)[0]);
   const book = spreadsheet_();
-  const timeZone =
-    book.getSpreadsheetTimeZone() ||
-    Session.getScriptTimeZone() ||
-    "America/Sao_Paulo";
-
-  const week = summaryWeek_(submittedAt, timeZone);
+  const timeZone = book.getSpreadsheetTimeZone();
+  const week = summaryWeek_(completedAt, timeZone);
   const sheet = generalSheet_(book);
-  const titleRow = weekBlockRow_(sheet, week);
+  const titleRow = weekBlockRow_(sheet, week, students);
+  const headerCell = sheet.getRange(titleRow + 1, 1);
+  if (headerCell.getNote() === "myenglish-building-week:" + week.key) {
+    ensureWeekLayout_(sheet, titleRow, week, students);
+  }
 
-  ensureWeekLayout_(sheet, titleRow, week);
+  const studentNames = sheet.getRange(titleRow + 2, 1, students.length, 1).getDisplayValues();
+  const index = studentNames.findIndex(row =>
+    normalizeSummaryText_(row[0]).split(" ")[0] === studentKey);
+  if (index < 0) throw new Error("Student row is missing from week " + week.key);
 
-  const studentRow = titleRow + 2 + studentIndex;
-  const note = hoverNote_(
-    studentName,
-    lessonName,
-    homeworkType,
-    submittedAt,
-    timeZone,
-    scoreText,
-    report
-  );
+  const currentConfig = MY_ENGLISH_SUMMARY_TYPES[type];
+  // Historical blocks use one slot per homework type. Keep the original layout.
+  const legacyColumns = { "written homework": 2, "listening homework": 3, "spoken homework": 4 };
+  const config = headerCell.getNote() === MY_ENGLISH_LAYOUT_NOTE
+    ? currentConfig
+    : { firstColumn: legacyColumns[type] || 5, slots: legacyColumns[type] ? 1 : 20,
+        color: currentConfig.color };
 
-  addActivityMarker_(
-    sheet,
-    studentRow,
-    config,
-    lesson,
-    note
-  );
+  const note = hoverNote_(data.studentName, data.lessonName, data.homeworkType, completedAt, timeZone,
+    data.scoreText, data.report);
+  addActivityMarker_(sheet, titleRow + 2 + index, config, lesson, note,
+    data.submissionId || Utilities.getUuid());
 }
 
 function hoverNote_(
@@ -749,7 +681,7 @@ function hoverNote_(
     "Correct answers: " + score.correct + " / " + score.total,
     "Times played: " + plays,
     "Hints used: " + totalHints_(report),
-    "Report received: " +
+    "Completed: " +
       Utilities.formatDate(
         submittedAt,
         timeZone,
@@ -758,45 +690,32 @@ function hoverNote_(
   ].join("\n");
 }
 
-function addActivityMarker_(
-  sheet,
-  row,
-  config,
-  lesson,
-  note
-) {
-  const range = sheet.getRange(
-    row,
-    config.firstColumn,
-    1,
-    config.slots
-  );
-
+function addActivityMarker_(sheet, row, config, lesson, note, submissionId) {
+  const range = sheet.getRange(row, config.firstColumn, 1, config.slots);
   const values = range.getDisplayValues()[0];
-
-  for (let offset = 0; offset < values.length; offset++) {
-    if (!values[offset]) {
-      const cell = sheet.getRange(
-        row,
-        config.firstColumn + offset
-      );
-
-      setSingleMarker_(cell, lesson, config.color);
-      cell.setNote(note);
-      return;
+  const notes = range.getNotes()[0];
+  const formulas = range.getFormulas()[0];
+  const markerId = "Submission ID: " + submissionId;
+  const existing = notes.findIndex(text => text.split("\n").includes(markerId));
+  if (existing >= 0) {
+    if (!values[existing] && !formulas[existing]) {
+      setSingleMarker_(sheet.getRange(row, config.firstColumn + existing), lesson, config.color);
     }
+    return;
   }
 
-  const overflow = sheet.getRange(
-    row,
-    config.firstColumn + config.slots - 1
-  );
-
-  overflow.setNote(
-    (overflow.getNote() ? overflow.getNote() + "\n\n" : "") +
-    "Additional submission:\n" +
-    note
-  );
+  const free = values.findIndex((value, index) => !value && !notes[index] && !formulas[index]);
+  const offset = free >= 0 ? free : config.slots - 1;
+  const cell = sheet.getRange(row, config.firstColumn + offset);
+  const entry = note + "\n" + markerId;
+  if (free >= 0) {
+    // Reserve the cell by ID before writing its visible marker.
+    cell.setNote(entry);
+    SpreadsheetApp.flush();
+    setSingleMarker_(cell, lesson, config.color);
+  } else {
+    cell.setNote([notes[offset], "Additional submission:\n" + entry].filter(Boolean).join("\n\n"));
+  }
 }
 
 function setSingleMarker_(cell, lesson, color) {

@@ -13,8 +13,14 @@ android {
         applicationId = "br.com.wjunior.myenglish"
         minSdk = 26
         targetSdk = 36
-        versionCode = 22
-        versionName = "0.4.7"
+        versionCode = 23
+        versionName = "0.4.8"
+
+        val reportUrl = providers.gradleProperty("myEnglishReportUrl").orElse("").get()
+        require(reportUrl.isEmpty() || Regex("https://script\\.google\\.com/macros/s/[A-Za-z0-9_-]+/exec").matches(reportUrl)) {
+            "myEnglishReportUrl must be an Apps Script /exec URL"
+        }
+        buildConfigField("String", "REPORT_URL", "\"$reportUrl\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -43,6 +49,7 @@ android {
 
 dependencies {
 
+    implementation("androidx.work:work-runtime:2.10.0")
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.viewmodel.compose)

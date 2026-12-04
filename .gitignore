@@ -19,3 +19,11 @@ local.properties
 /app/release/
 *.apk
 *.aab
+
+# Signing material and Apps Script deployment configuration
+*.jks
+*.keystore
+/.clasp.json
+/google-apps-script/.clasp.json
+.clasprc.json
+/.kotlin/

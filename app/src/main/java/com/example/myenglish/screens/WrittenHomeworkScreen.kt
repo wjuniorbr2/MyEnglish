@@ -1,7 +1,5 @@
 package com.example.myenglish.screens
 
-import android.os.Handler
-import android.os.Looper
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -55,7 +53,7 @@ import com.example.myenglish.R
 import com.example.myenglish.components.ArtButton
 import com.example.myenglish.components.Header
 import com.example.myenglish.data.WrittenHomeworkSentence
-import com.example.myenglish.sendHomeworkReportToTeacher
+import com.example.myenglish.saveActivityCompletion
 import com.example.myenglish.utils.cleanAnswer
 import com.example.myenglish.utils.currentDateTimeText
 import com.example.myenglish.utils.hideKeyboardOnBackgroundTap
@@ -68,6 +66,7 @@ private val writtenGreen = Color(0xFF2E7D32)
 fun WrittenHomework(
     name: String,
     studentName: String,
+    studentIdentity: String,
     sentences: Array<WrittenHomeworkSentence>,
     done: () -> Unit,
     back: () -> Unit
@@ -273,32 +272,30 @@ fun WrittenHomework(
         saveProgress()
         topRequest++
 
-        sendHomeworkReportToTeacher(
+        saveActivityCompletion(
             context = context,
-            queueOnFailure = true,
             studentName = studentName,
+            studentIdentity = studentIdentity,
             lessonName = name,
             homeworkType = "Written homework",
             scoreText = "$firstScore / ${sentences.size}",
             report = report
-        ) { success ->
-            Handler(Looper.getMainLooper()).post {
-                sending = false
+        ) { saved ->
+            sending = false
 
-                if (success) {
-                    submitted = true
-                    setTop(
-                        "Boom! Your written masterpiece reached your teacher.",
-                        false
-                    )
-                    clearProgress()
-                    done()
-                    topRequest++
-                } else {
-                    setTop("Failed to send report. Please try again.", true)
-                    saveProgress()
-                    topRequest++
-                }
+            if (saved) {
+                submitted = true
+                setTop(
+                    "Homework saved. It will sync automatically.",
+                    false
+                )
+                clearProgress()
+                done()
+                topRequest++
+            } else {
+                setTop("Could not save this activity. Please try again.", true)
+                saveProgress()
+                topRequest++
             }
         }
     }

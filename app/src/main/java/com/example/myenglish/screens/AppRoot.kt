@@ -1,5 +1,4 @@
 package com.example.myenglish.screens
-import com.example.myenglish.retryPendingPracticeReports
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
@@ -147,21 +146,6 @@ fun AppRoot() {
 
     LaunchedEffect(Unit) {
         resetAttempt(HomeworkData.sentencesForLesson("Lesson 1").size)
-    }
-
-    // Retry Practice reports saved while offline.
-    LaunchedEffect(screen) {
-
-        if (
-            screen == "home" ||
-            screen == "lesson" ||
-            screen == "practiceMenu"
-        ) {
-
-            retryPendingPracticeReports(
-                context.applicationContext
-            )
-        }
     }
 
     fun listeningDoneKey(
@@ -526,6 +510,7 @@ fun AppRoot() {
                 Homework(
                     name = activeHomeworkLesson,
                     studentName = displayStudentName(studentName),
+                    studentIdentity = studentName,
                     sentences = sentences,
                     audioResId = audioResId,
                     answers = answers,
@@ -569,6 +554,7 @@ fun AppRoot() {
                         name = activeHomeworkLesson,
                         studentName =
                             displayStudentName(studentName),
+                        studentIdentity = studentName,
                         sentences =
                             HomeworkData.writtenSentencesForLesson(
                                 activeHomeworkLesson
@@ -593,6 +579,7 @@ fun AppRoot() {
                         name = activeHomeworkLesson,
                         studentName =
                             displayStudentName(studentName),
+                        studentIdentity = studentName,
                         sentences =
                             HomeworkData.spokenSentencesForLesson(
                                 activeHomeworkLesson
@@ -617,6 +604,7 @@ fun AppRoot() {
                         name = activeHomeworkLesson,
                         studentName =
                             displayStudentName(studentName),
+                        studentIdentity = studentName,
                         sentences =
                             PracticeData.sentencesForLesson(
                                 activeHomeworkLesson
@@ -629,6 +617,7 @@ fun AppRoot() {
 
             "practiceMenu" -> PracticeMenu(
                 name = activeHomeworkLesson,
+                studentName = studentName,
                 openWritten = { openWrittenPractice() },
                 openListening = { openListeningPractice() },
                 openSpoken = { openSpokenPractice() },
@@ -644,6 +633,7 @@ fun AppRoot() {
                         name = activeHomeworkLesson,
                         studentName =
                             displayStudentName(studentName),
+                        studentIdentity = studentName,
                         sentences =
                             PracticeData.writtenSentencesForLesson(
                                 activeHomeworkLesson
@@ -663,6 +653,7 @@ fun AppRoot() {
                         name = activeHomeworkLesson,
                         studentName =
                             displayStudentName(studentName),
+                        studentIdentity = studentName,
                         sentences =
                             PracticeData.listeningSentencesForLesson(
                                 activeHomeworkLesson
