@@ -43,3 +43,14 @@ Track GitHub `master`. Android Studio uses the existing SDK and local configurat
 - `.\gradlew.bat testDebugUnitTest connectedDebugAndroidTest bundleRelease` builds the app and runs JVM and Android tests. The Android tests use synthetic records to verify per-student and per-lesson counts, offline queue retention, reopening SQLite, retry and acknowledgment handling, and legacy queue import after reopening. A Compose test finishes a written session with two answers and checks that only the written counter increments once.
 - An additional emulator check confirmed that a pending written practice retained its UUID, completion time, and pending status through an app process restart, emulator reboot, and in-place debug APK reinstall.
 - The scripted tests use an emulated Sheets service. Production permissions, quota usage, execution logs, real Apps Script redirects and writes, and the signed Play Store upgrade still need the staging checks above. The release bundle from local validation is unsigned and has no reporting endpoint configured.
+
+
+## Live staging and workbook migration on December 4, 2026
+
+A standalone staging web app served protocol 2 from a separate synthetic workbook. Live POSTs recorded all six activity types, a second completion of the same homework, and a delayed report in its original week. Two repeated UUIDs each produced one detailed row and one summary marker. The endpoint rejected a malformed UUID and accepted a legacy request without a UUID or completion timestamp.
+
+A debug emulator build used the real staging endpoint. Its worker kept a synthetic submission pending with connectivity disabled, then synchronized it after reconnection. A second submission stayed pending after the server rejected it with an intentionally invalid staging workbook setting. The worker retried automatically and acknowledged the same record after the setting was restored.
+
+A private native backup contains all 11 workbook tabs. The reorder was rehearsed on a separate owner-only copy of that backup. After staging passed and production samples matched the backup, the Sheets API moved production's 21 weekly blocks as whole rows. The week beginning November 29, 2026, is first and the week beginning July 12, 2026, is last. Sampled values, formula fields, notes, and formats matched across the move. Production workbook sharing is Restricted.
+
+The staging web app uses anonymous transport because Android does not sign into Google. The GET handler returns service metadata only. The POST handler validates activity type and UUID and escapes formula-leading text. These checks do not authenticate student identity. An anonymously accessible production deployment would accept plausible forged submissions and consume the owner's execution quota. The private workbook protects direct reads independently of web app posting permissions.
