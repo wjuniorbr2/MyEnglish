@@ -60,3 +60,6 @@ The replacement production web app is active with anonymous transport. An unauth
 
 
 The signed Android bundle for version 0.4.8 (version code 23) matched the prior upload certificate. Google Play accepted it and shows it as available to internal testers. The production Play track was left untouched. Play reported advisory warnings for missing deobfuscation and native debug symbols. The in-place Play upgrade and recovery of queued records on a real student installation remain to be confirmed on a tester phone.
+
+
+On the owner’s phone, Android reported `INSTALL_FAILED_UPDATE_INCOMPATIBLE` when Play tried to replace the installed 0.4.7. The installed APK was signed with the desktop Android debug certificate. Its certificate matched the local debug build, while Android rejected the differently signed Play build. After backing up the phone’s app data, a 0.4.8 debug APK using the production endpoint and the matching certificate installed over 0.4.7 by USB. All five pending reports were imported, acknowledged and verified as single detailed spreadsheet rows, with their saved timestamps preserved. This verifies the in-place recovery path for that sideloaded installation. A Play-to-Play upgrade still needs an existing Play-signed installation for verification.
