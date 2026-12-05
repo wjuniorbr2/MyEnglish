@@ -57,3 +57,6 @@ The staging web app uses anonymous transport because Android does not sign into 
 
 
 The replacement production web app is active with anonymous transport. An unauthenticated health request returned protocol 2. A synthetic production submission was posted twice with the same ID and both responses acknowledged it. The workbook contains exactly one corresponding row in the separate QA Production Probe tab and no corresponding marker in General. The workbook is still owner-only. The original deployment URL remains unavailable, so installed releases pointing to it need an app update to use the replacement endpoint.
+
+
+The signed Android bundle for version 0.4.8 (version code 23) matched the prior upload certificate. Google Play accepted it and shows it as available to internal testers. The production Play track was left untouched. Play reported advisory warnings for missing deobfuscation and native debug symbols. The in-place Play upgrade and recovery of queued records on a real student installation remain to be confirmed on a tester phone.
